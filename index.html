@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kerstbingo</title>
-<meta name="claude:search" content="Muziekbingo voor kerst met 75 kerstliedjes en 30 bingokaarten voor 10 spelers met elk 3 kaarten. De spelleider trekt liedjes, opent ze in Spotify en controleert per kaartnummer of er bingo is. Donkergroen en rood, met printbare kaarten.">
+<meta name="claude:search" content="Muziekbingo voor kerst met 75 bekende liedjes uit alle genres en decennia, plus kerstklassiekers, en 30 bingokaarten voor 10 spelers met elk 3 kaarten. De spelleider trekt liedjes, opent ze in Spotify en controleert per kaartnummer of er bingo is. Donkergroen en rood, met printbare kaarten.">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f4d34">
 <link rel="icon" href="icon-192.png">
@@ -104,8 +104,7 @@ body.print{background:#fff;color:#11241b}
 <header>
   <svg class="snow" aria-hidden="true" width="100%" height="100%"><defs><pattern id="s" width="90" height="70" patternUnits="userSpaceOnUse"><circle cx="10" cy="12" r="2" fill="#fff"/><circle cx="55" cy="30" r="3" fill="#fff"/><circle cx="30" cy="58" r="1.6" fill="#fff"/><circle cx="80" cy="8" r="1.3" fill="#fff"/></pattern></defs><rect width="100%" height="100%" fill="url(#s)"/></svg>
   <div class="in">
-    <div><h1>Kerstbingo</h1><p>75 kerstliedjes · 10 spelers · 3 kaarten per persoon</p></div>
-    <a class="sp" style="margin-bottom:14px" href="https://open.spotify.com/playlist/3tTGFeUoTxXLLPcoQn4V3F" target="_blank" rel="noopener">Spotify-afspeellijst</a>
+    <div><h1>Kerstbingo</h1><p>75 liedjes voor jong en oud · 10 spelers · 3 kaarten per persoon</p></div>
   </div>
   <nav role="tablist">
     <button role="tab" data-v="spel" aria-selected="true">Spelen</button>
@@ -171,21 +170,81 @@ body.print{background:#fff;color:#11241b}
 <script>
 {
 const S=[
-["All I Want for Christmas Is You","Mariah Carey"],["Last Christmas","Wham!"],["Jingle Bell Rock","Bobby Helms"],["Rockin' Around the Christmas Tree","Brenda Lee"],["It's Beginning to Look a Lot Like Christmas","Michael Bublé"],
-["Santa Tell Me","Ariana Grande"],["Driving Home for Christmas","Chris Rea"],["Do They Know It's Christmas?","Band Aid"],["Feliz Navidad","José Feliciano"],["Let It Snow! Let It Snow! Let It Snow!","Dean Martin"],
-["White Christmas","Bing Crosby"],["Happy Xmas (War Is Over)","John Lennon & Yoko Ono"],["Merry Christmas Everyone","Shakin' Stevens"],["Step Into Christmas","Elton John"],["Wonderful Christmastime","Paul McCartney"],
-["Fairytale of New York","The Pogues & Kirsty MacColl"],["Underneath the Tree","Kelly Clarkson"],["Santa Baby","Eartha Kitt"],["Jingle Bells","Frank Sinatra"],["Have Yourself a Merry Little Christmas","Judy Garland"],
-["Mistletoe","Justin Bieber"],["Christmas Lights","Coldplay"],["Merry Christmas","Ed Sheeran & Elton John"],["Rudolph the Red-Nosed Reindeer","Gene Autry"],["Frosty the Snowman","The Ronettes"],
-["Sleigh Ride","The Ronettes"],["Winter Wonderland","Michael Bublé"],["Blue Christmas","Elvis Presley"],["Santa Claus Is Coming to Town","The Jackson 5"],["The Christmas Song","Nat King Cole"],
-["Peace on Earth / Little Drummer Boy","Bing Crosby & David Bowie"],["Wonderful Dream (Holidays Are Coming)","Melanie Thornton"],["Thank God It's Christmas","Queen"],["Merry Xmas Everybody","Slade"],["I Wish It Could Be Christmas Everyday","Wizzard"],
-["Lonely This Christmas","Mud"],["Christmas (Baby Please Come Home)","Darlene Love"],["Run Rudolph Run","Chuck Berry"],["Mary's Boy Child / Oh My Lord","Boney M."],["Snowman","Sia"],
-["A Holly Jolly Christmas","Burl Ives"],["Do You Hear What I Hear?","Whitney Houston"],["Christmas Tree Farm","Taylor Swift"],["Cozy Little Christmas","Katy Perry"],["Like It's Christmas","Jonas Brothers"],
-["One More Sleep","Leona Lewis"],["My Only Wish (This Year)","Britney Spears"],["8 Days of Christmas","Destiny's Child"],["Merry Christmas, Happy Holidays","*NSYNC"],["Christmas Saves the Year","Twenty One Pilots"],
-["It's the Most Wonderful Time of the Year","Andy Williams"],["Baby, It's Cold Outside","Dean Martin"],["Christmas Wrapping","The Waitresses"],["Someday at Christmas","Stevie Wonder"],["Please Come Home for Christmas","Eagles"],
-["Little Saint Nick","The Beach Boys"],["Santa's Coming for Us","Sia"],["Mary, Did You Know?","Pentatonix"],["Grown-Up Christmas List","Kelly Clarkson"],["Stille Nacht","Traditioneel"],
-["Midden in de winternacht","Traditioneel"],["The Power of Love","Frankie Goes to Hollywood"],["Stop the Cavalry","Jona Lewie"],["2000 Miles","The Pretenders"],["Christmas Time","Bryan Adams"],
-["Shake Up Christmas","Train"],["You Make It Feel Like Christmas","Gwen Stefani & Blake Shelton"],["Text Me Merry Christmas","Straight No Chaser & Kristen Bell"],["Do You Want to Build a Snowman?","Frozen"],["Let It Go","Idina Menzel"],
-["I Saw Mommy Kissing Santa Claus","The Jackson 5"],["Silver Bells","Bing Crosby"],["Santa Claus Is Back in Town","Elvis Presley"],["Mistletoe and Wine","Cliff Richard"],["We Wish You a Merry Christmas","Traditioneel"]
+["All I Want for Christmas Is You", "Mariah Carey", "Kerst"],
+["Last Christmas", "Wham!", "Kerst"],
+["Jingle Bell Rock", "Bobby Helms", "Kerst"],
+["White Christmas", "Bing Crosby", "Kerst"],
+["Feliz Navidad", "José Feliciano", "Kerst"],
+["Rockin' Around the Christmas Tree", "Brenda Lee", "Kerst"],
+["Driving Home for Christmas", "Chris Rea", "Kerst"],
+["Santa Tell Me", "Ariana Grande", "Kerst"],
+["Fairytale of New York", "The Pogues & Kirsty MacColl", "Kerst"],
+["Merry Christmas Everyone", "Shakin' Stevens", "Kerst"],
+["Rock Around the Clock", "Bill Haley & His Comets", "Rock-'n-roll · jaren 50"],
+["Jailhouse Rock", "Elvis Presley", "Rock-'n-roll · jaren 50"],
+["Johnny B. Goode", "Chuck Berry", "Rock-'n-roll · jaren 50"],
+["Diana", "Paul Anka", "Pop · jaren 50"],
+["What a Wonderful World", "Louis Armstrong", "Jazz · jaren 60"],
+["Hey Jude", "The Beatles", "Pop · jaren 60"],
+["(I Can't Get No) Satisfaction", "The Rolling Stones", "Rock · jaren 60"],
+["My Girl", "The Temptations", "Soul · jaren 60"],
+["Respect", "Aretha Franklin", "Soul · jaren 60"],
+["Oh, Pretty Woman", "Roy Orbison", "Rock-'n-roll · jaren 60"],
+["Tulpen uit Amsterdam", "Herman Emmink", "Nederlandstalig · jaren 50"],
+["Het dorp", "Wim Sonneveld", "Nederlandstalig · jaren 70"],
+["Venus", "Shocking Blue", "Nederpop · jaren 60"],
+["Dancing Queen", "ABBA", "Pop · jaren 70"],
+["Bohemian Rhapsody", "Queen", "Rock · jaren 70"],
+["Stayin' Alive", "Bee Gees", "Disco · jaren 70"],
+["I Will Survive", "Gloria Gaynor", "Disco · jaren 70"],
+["Hotel California", "Eagles", "Rock · jaren 70"],
+["Y.M.C.A.", "Village People", "Disco · jaren 70"],
+["Rivers of Babylon", "Boney M.", "Disco · jaren 70"],
+["Radar Love", "Golden Earring", "Nederpop · jaren 70"],
+["Pastorale", "Ramses Shaffy & Liesbeth List", "Nederlandstalig · jaren 70"],
+["Billie Jean", "Michael Jackson", "Pop · jaren 80"],
+["Like a Prayer", "Madonna", "Pop · jaren 80"],
+["Take On Me", "a-ha", "Pop · jaren 80"],
+["Girls Just Want to Have Fun", "Cyndi Lauper", "Pop · jaren 80"],
+["Livin' on a Prayer", "Bon Jovi", "Rock · jaren 80"],
+["Don't Stop Believin'", "Journey", "Rock · jaren 80"],
+["Africa", "Toto", "Rock · jaren 80"],
+["Sweet Child o' Mine", "Guns N' Roses", "Rock · jaren 80"],
+["Zij gelooft in mij", "André Hazes", "Levenslied · jaren 80"],
+["Wannabe", "Spice Girls", "Pop · jaren 90"],
+["...Baby One More Time", "Britney Spears", "Pop · jaren 90"],
+["I Want It That Way", "Backstreet Boys", "Pop · jaren 90"],
+["Smells Like Teen Spirit", "Nirvana", "Grunge · jaren 90"],
+["Wonderwall", "Oasis", "Britpop · jaren 90"],
+["Macarena", "Los del Río", "Latin · jaren 90"],
+["Blue (Da Ba Dee)", "Eiffel 65", "Dance · jaren 90"],
+["Mambo No. 5", "Lou Bega", "Latin · jaren 90"],
+["Dromen zijn bedrog", "Marco Borsato", "Nederlandstalig · jaren 90"],
+["Het is een nacht", "Guus Meeuwis & Vagant", "Nederlandstalig · jaren 90"],
+["Hey Ya!", "OutKast", "Hiphop · jaren 00"],
+["Crazy in Love", "Beyoncé", "R&B · jaren 00"],
+["Mr. Brightside", "The Killers", "Rock · jaren 00"],
+["Seven Nation Army", "The White Stripes", "Rock · jaren 00"],
+["Umbrella", "Rihanna", "R&B · jaren 00"],
+["Hips Don't Lie", "Shakira", "Latin · jaren 00"],
+["I Gotta Feeling", "Black Eyed Peas", "Dance · jaren 00"],
+["Viva la Vida", "Coldplay", "Pop · jaren 00"],
+["Poker Face", "Lady Gaga", "Pop · jaren 00"],
+["Ik neem je mee", "Gers Pardoel", "Nederhop · jaren 10"],
+["Rolling in the Deep", "Adele", "Pop · jaren 10"],
+["Levels", "Avicii", "Dance · jaren 10"],
+["Uptown Funk", "Mark Ronson & Bruno Mars", "Funk · jaren 10"],
+["Happy", "Pharrell Williams", "Pop · jaren 10"],
+["Shape of You", "Ed Sheeran", "Pop · jaren 10"],
+["Despacito", "Luis Fonsi & Daddy Yankee", "Latin · jaren 10"],
+["Old Town Road", "Lil Nas X", "Hiphop · jaren 10"],
+["Shallow", "Lady Gaga & Bradley Cooper", "Pop · jaren 10"],
+["Links Rechts", "Snollebollekes", "Feest · jaren 10"],
+["Blinding Lights", "The Weeknd", "Pop · jaren 20"],
+["As It Was", "Harry Styles", "Pop · jaren 20"],
+["Flowers", "Miley Cyrus", "Pop · jaren 20"],
+["Espresso", "Sabrina Carpenter", "Pop · jaren 20"],
+["APT.", "ROSÉ & Bruno Mars", "K-pop · jaren 20"]
 ];
 const N=S.length,CARDS=30,PER=3,PLAYERS=10;
 // vaste seed: de kaarten zijn altijd hetzelfde, ook in de geprinte PDF
@@ -196,11 +255,11 @@ for(let k=0;k<CARDS;k++){const p=[...Array(N).keys()];for(let i=p.length-1;i>0;i
 const LINES=[];for(let i=0;i<5;i++){LINES.push([0,1,2,3,4].map(j=>i*5+j));LINES.push([0,1,2,3,4].map(j=>j*5+i))}LINES.push([0,6,12,18,24],[4,8,12,16,20]);
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const spUrl=i=>'https://open.spotify.com/search/'+encodeURIComponent(S[i][0]+' '+(S[i][1]==='Traditioneel'?'kerst':S[i][1]));
+const spUrl=i=>'https://open.spotify.com/search/'+encodeURIComponent(S[i][0]+' '+S[i][1]);
 const $=id=>document.getElementById(id);
 
-let st={drawn:[],mode:'1',names:[],view:'spel'};
-const save=()=>{try{localStorage.setItem('kerstbingo',JSON.stringify(st))}catch(e){}};
+let st={v:2,drawn:[],mode:'1',names:[],view:'spel'};
+const save=()=>{try{localStorage.setItem('kerstbingo2',JSON.stringify(st))}catch(e){}};
 const owner=c=>Math.floor(c/PER);
 const pname=p=>st.names[p]?.trim()||('Speler '+(p+1));
 
@@ -224,7 +283,7 @@ function renderNow(){
   const d=st.drawn,last=d[d.length-1];
   $('now').innerHTML=last===undefined
     ?'<div class="n">Klik op de knop om te beginnen</div><h2>Klaar voor de kerstbingo?</h2><div class="row"><button id="draw">Trek eerste liedje</button></div>'
-    :`<div class="n">Liedje ${d.length} van ${N}</div><h2>${esc(S[last][0])}</h2><div class="a">${esc(S[last][1])}</div><div class="row"><a class="sp" href="${spUrl(last)}" target="_blank" rel="noopener">▶ Speel op Spotify</a>${d.length<N?'<button id="draw">Volgend liedje</button>':''}</div>`;
+    :`<div class="n">Liedje ${d.length} van ${N}</div><h2>${esc(S[last][0])}</h2><div class="a">${esc(S[last][1])}</div><div class="n" style="margin-top:6px">${esc(S[last][2])}</div><div class="row"><a class="sp" href="${spUrl(last)}" target="_blank" rel="noopener">▶ Speel op Spotify</a>${d.length<N?'<button id="draw">Volgend liedje</button>':''}</div>`;
   const wins=cards.map((_,i)=>i).filter(i=>score(i).win);
   $('stat').innerHTML=`<div><b>${d.length}</b><span>gespeeld</span></div><div><b>${N-d.length}</b><span>nog over</span></div><div><b style="color:var(--red)">${wins.length}</b><span>kaarten met bingo</span></div>`;
   $('leaders').innerHTML=cards.map((_,i)=>{const r=score(i);return`<button class="chip${r.win?' w':r.need===1?' c1':''}" data-c="${i}" title="${esc(pname(owner(i)))}">${i+1}</button>`}).join('');
@@ -232,7 +291,7 @@ function renderNow(){
 }
 function renderList(){
   const q=$('q').value.toLowerCase(),set=new Set(st.drawn);
-  $('all').innerHTML=S.map((s,i)=>[s,i]).filter(([s])=>!q||(s[0]+' '+s[1]).toLowerCase().includes(q)).map(([s,i])=>`<li class="${set.has(i)?'on':''}"><span class="num">${i+1}</span><label><input type="checkbox" data-s="${i}" ${set.has(i)?'checked':''}><span><span class="t">${esc(s[0])}</span><br><span class="ar">${esc(s[1])}</span></span></label><a href="${spUrl(i)}" target="_blank" rel="noopener">Spotify</a></li>`).join('');
+  $('all').innerHTML=S.map((s,i)=>[s,i]).filter(([s])=>!q||(s[0]+' '+s[1]).toLowerCase().includes(q)).map(([s,i])=>`<li class="${set.has(i)?'on':''}"><span class="num">${i+1}</span><label><input type="checkbox" data-s="${i}" ${set.has(i)?'checked':''}><span><span class="t">${esc(s[0])}</span><br><span class="ar">${esc(s[1])} · ${esc(s[2])}</span></span></label><a href="${spUrl(i)}" target="_blank" rel="noopener">Spotify</a></li>`).join('');
 }
 function renderCheck(ci){
   $('allchips').innerHTML=cards.map((_,i)=>{const r=score(i);return`<button class="chip${r.win?' w':''}" data-k="${i}">${i+1}</button>`}).join('');
@@ -280,8 +339,8 @@ $('names').addEventListener('input',e=>{const p=e.target.dataset.p;if(p==null)re
 $('who').onchange=renderWho;
 
 function start(d){
-  try{const ls=JSON.parse(localStorage.getItem('kerstbingo')||'null');if(ls)st={...st,...ls}}catch(e){}
-  if(d&&d.drawn)st={...st,...d};
+  try{const ls=JSON.parse(localStorage.getItem('kerstbingo2')||'null');if(ls)st={...st,...ls}}catch(e){}
+  if(d&&d.drawn&&d.v===2)st={...st,...d};
   $('mode').value=st.mode;
   if(location.hash==='#print'){
     document.body.classList.add('print');

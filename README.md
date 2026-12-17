@@ -1,6 +1,6 @@
 # Kerstbingo
 
-Muziekbingo voor kerst: 75 kerstliedjes, 30 kaarten (10 spelers × 3 kaarten).
+Muziekbingo voor kerst: 75 liedjes uit alle genres en decennia (jaren 50 tot nu, plus kerstklassiekers), 30 kaarten (10 spelers × 3 kaarten).
 
 **Open de app:** https://kayvanlith.github.io/kerstbingo/
 
