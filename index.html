@@ -407,7 +407,7 @@ const SP=(()=>{
       const btn=document.getElementById('sppl');if(btn)btn.disabled=true;
       const us=[];for(let i=0;i<N;i++){say('Liedjes zoeken op Spotify… '+(i+1)+' van '+N);try{us.push(await uri(i))}catch(e){}}
       say('Afspeellijst aanmaken…');
-      const body=JSON.stringify({name:'Kerstbingo – jong en oud',description:'75 liedjes uit de Kerstbingo-app',public:false});
+      const body=JSON.stringify({name:'Kerstbingo van Lith 2026',description:'75 liedjes uit de Kerstbingo-app',public:false});
       let pl;try{pl=await api('/me/playlists',{method:'POST',body})}catch(e){const me=await api('/me');pl=await api('/users/'+encodeURIComponent(me.id)+'/playlists',{method:'POST',body})}
       for(let k=0;k<us.length;k+=100){const b=JSON.stringify({uris:us.slice(k,k+100)});try{await api('/playlists/'+pl.id+'/items',{method:'POST',body:b})}catch(e){await api('/playlists/'+pl.id+'/tracks',{method:'POST',body:b})}}
       c.pl=pl.external_urls?.spotify||('https://open.spotify.com/playlist/'+pl.id);keep();
