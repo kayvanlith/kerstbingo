@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kerstbingo</title>
-<meta name="claude:search" content="Muziekbingo voor kerst met 75 bekende liedjes uit alle genres en decennia, plus kerstklassiekers, en 30 bingokaarten voor 10 spelers met elk 3 kaarten. De spelleider trekt liedjes, opent ze in Spotify en controleert per kaartnummer of er bingo is. Donkergroen en rood, met printbare kaarten.">
+<meta name="claude:search" content="Twee muziekbingo's voor kerst met elk 75 bekende liedjes uit alle genres en decennia, plus kerstklassiekers, en elk 30 kaarten voor 10 spelers. De spelleider trekt liedjes, opent ze in Spotify en controleert per kaartnummer of er bingo is. Donkergroen en rood, met printbare kaarten.">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f4d34">
 <link rel="icon" href="icon-192.png">
@@ -28,10 +28,13 @@ button.red{background:var(--red)}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 input,select{min-height:44px;font-size:16px;border:2px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);color:var(--ink)}
 a{color:inherit}
-header{background:var(--green);color:#fff;padding:18px 16px 0;position:relative;overflow:hidden}
+header{background:var(--head,var(--green));color:#fff;padding:18px 16px 0;position:relative;overflow:hidden}
 header .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:end;gap:12px 24px;justify-content:space-between}
 header h1{font-size:clamp(34px,6vw,52px)}
 header p{margin:4px 0 14px;opacity:.85}
+.gsel{display:flex;gap:4px;padding:4px;margin-bottom:12px;border-radius:14px;background:#0003;position:relative}
+.gsel button{background:transparent;color:#fff}.gsel button[aria-pressed=true]{background:#fff;color:#11241b}
+body.g2{--head:#a50d25}
 nav{display:flex;gap:4px;max-width:1240px;margin:8px auto 0;overflow-x:auto}
 nav button{background:transparent;border-radius:10px 10px 0 0;color:#fff;opacity:.8;flex:none}
 nav button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
@@ -62,8 +65,8 @@ section[hidden]{display:none}
 .songs li.on .t{color:var(--red)}
 .songs a{font-size:13px;color:var(--mute);flex:none;padding:8px}
 .num{color:var(--mute);font-size:13px;width:2.2em;flex:none;text-align:right}
-.bcard{border:3px solid var(--green);border-radius:14px;overflow:hidden;background:var(--card)}
-.bcard .hd{background:var(--green);color:#fff;display:flex;justify-content:space-between;align-items:baseline;padding:8px 12px;gap:8px}
+.bcard{border:3px solid var(--head,var(--green));border-radius:14px;overflow:hidden;background:var(--card)}
+.bcard .hd{background:var(--head,var(--green));color:#fff;display:flex;justify-content:space-between;align-items:baseline;padding:8px 12px;gap:8px}
 .bcard .hd b{font-family:"Berkshire Swash",serif;font-weight:400;font-size:24px}
 .bcard .g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .bcard .c{border:1px solid var(--line);min-height:74px;padding:5px;font-size:12px;line-height:1.2;display:flex;flex-direction:column;justify-content:center;text-align:center;overflow-wrap:anywhere}
@@ -92,9 +95,9 @@ body.print header,body.print nav,body.print main{display:none}
 body.print #printout{display:block}
 body.print{background:#fff;color:#11241b}
 .pg{width:200mm;height:286mm;margin:0 auto;padding:2mm 0;overflow:hidden;display:flex;flex-direction:column;gap:4mm;page-break-after:always;break-after:page}
-.pg .who{font-family:"Berkshire Swash",serif;font-size:22px;color:var(--green);display:flex;justify-content:space-between;align-items:baseline}
+.pg .who{font-family:"Berkshire Swash",serif;font-size:22px;color:var(--head,var(--green));display:flex;justify-content:space-between;align-items:baseline}
 .pg .who span{font-family:Nunito,sans-serif;font-size:12px;color:#5a6b62}
-.pg .bcard{height:88mm;flex:none;display:flex;flex-direction:column;background:#fff;--line:#cfc8bc;--card:#fff;--mute:#5a6b62}
+.pg .bcard{height:86mm;flex:none;display:flex;flex-direction:column;background:#fff;--line:#cfc8bc;--card:#fff;--mute:#5a6b62}
 .pg .bcard .hd{padding:4px 12px}.pg .bcard .hd b{font-size:20px}
 .pg .bcard .g{flex:1;min-height:0;grid-template-rows:repeat(5,minmax(0,1fr))}
 .pg .bcard .c{min-height:0;font-size:9.5pt;color:#11241b}
@@ -107,7 +110,8 @@ body.print{background:#fff;color:#11241b}
 <header>
   <svg class="snow" aria-hidden="true" width="100%" height="100%"><defs><pattern id="s" width="90" height="70" patternUnits="userSpaceOnUse"><circle cx="10" cy="12" r="2" fill="#fff"/><circle cx="55" cy="30" r="3" fill="#fff"/><circle cx="30" cy="58" r="1.6" fill="#fff"/><circle cx="80" cy="8" r="1.3" fill="#fff"/></pattern></defs><rect width="100%" height="100%" fill="url(#s)"/></svg>
   <div class="in">
-    <div><h1>Kerstbingo</h1><p>75 liedjes voor jong en oud · 10 spelers · 3 kaarten per persoon</p></div>
+    <div><h1>Kerstbingo</h1><p>2 bingo's met elk 75 liedjes · 10 spelers · 3 kaarten per persoon</p></div>
+    <div class="gsel" role="group" aria-label="Kies bingo"><button data-g="0">Bingo 1</button><button data-g="1">Bingo 2</button></div>
   </div>
   <nav role="tablist">
     <button role="tab" data-v="spel" aria-selected="true">Spelen</button>
@@ -146,7 +150,7 @@ body.print{background:#fff;color:#11241b}
   <section id="v-check" hidden>
     <div class="row">
       <label for="cardno"><b>Kaartnummer</b></label>
-      <input id="cardno" type="number" min="1" max="30" inputmode="numeric" placeholder="1–30" style="width:120px">
+      <input id="cardno" type="number" inputmode="numeric" style="width:120px">
       <button id="checkbtn">Controleer</button>
     </div>
     <p class="hint">Het nummer staat rechtsboven op elk kaartje. Of kies hieronder.</p>
@@ -157,7 +161,7 @@ body.print{background:#fff;color:#11241b}
   <section id="v-kaarten" hidden>
     <div class="panel">
       <b>Namen van de spelers</b>
-      <p class="hint">Speler 1 krijgt kaart 1–3, speler 2 kaart 4–6, enzovoort. <a href="https://kayvanlith.github.io/kerstbingo/Kerstbingo-kaarten.pdf" target="_blank" rel="noopener">Download de printbare PDF</a> met alle 30 kaarten (één A4 per speler).</p>
+      <p class="hint">De namen gelden voor beide bingo's. <a id="pdf" href="https://kayvanlith.github.io/kerstbingo/Kerstbingo-kaarten.pdf" target="_blank" rel="noopener">Download de printbare PDF van bingo <span id="pdfn">1</span></a> met 30 kaarten (één A4 per speler).</p>
       <div class="names" id="names"></div>
     </div>
     <div class="row" style="margin-top:18px"><label for="who"><b>Bekijk kaarten van</b></label><select id="who"></select></div>
@@ -176,7 +180,7 @@ body.print{background:#fff;color:#11241b}
 
 <script>
 {
-const S=[
+const S1=[
 ["All I Want for Christmas Is You", "Mariah Carey", "Kerst"],
 ["Last Christmas", "Wham!", "Kerst"],
 ["Jingle Bell Rock", "Bobby Helms", "Kerst"],
@@ -253,30 +257,116 @@ const S=[
 ["Espresso", "Sabrina Carpenter", "Pop · jaren 20"],
 ["APT.", "ROSÉ & Bruno Mars", "K-pop · jaren 20"]
 ];
-const N=S.length,CARDS=30,PER=3,PLAYERS=10;
+const S2=[
+["Do They Know It's Christmas?", "Band Aid", "Kerst"],
+["Let It Snow! Let It Snow! Let It Snow!", "Dean Martin", "Kerst"],
+["Happy Xmas (War Is Over)", "John Lennon & Yoko Ono", "Kerst"],
+["Step Into Christmas", "Elton John", "Kerst"],
+["Wonderful Christmastime", "Paul McCartney", "Kerst"],
+["Merry Xmas Everybody", "Slade", "Kerst"],
+["Wonderful Dream (Holidays Are Coming)", "Melanie Thornton", "Kerst"],
+["It's Beginning to Look a Lot Like Christmas", "Michael Bublé", "Kerst"],
+["Mistletoe", "Justin Bieber", "Kerst"],
+["Underneath the Tree", "Kelly Clarkson", "Kerst"],
+["Tutti Frutti", "Little Richard", "Rock-'n-roll · jaren 50"],
+["Great Balls of Fire", "Jerry Lee Lewis", "Rock-'n-roll · jaren 50"],
+["La Bamba", "Ritchie Valens", "Rock-'n-roll · jaren 50"],
+["Que Sera, Sera", "Doris Day", "Pop · jaren 50"],
+["Volare", "Dean Martin", "Pop · jaren 50"],
+["Stand by Me", "Ben E. King", "Soul · jaren 60"],
+["Twist and Shout", "The Beatles", "Pop · jaren 60"],
+["I'm a Believer", "The Monkees", "Pop · jaren 60"],
+["These Boots Are Made for Walkin'", "Nancy Sinatra", "Pop · jaren 60"],
+["My Way", "Frank Sinatra", "Pop · jaren 60"],
+["Sweet Caroline", "Neil Diamond", "Pop · jaren 60"],
+["Ritme van de regen", "Rob de Nijs", "Nederlandstalig · jaren 60"],
+["Brandend zand", "Anneke Grönloh", "Nederlandstalig · jaren 60"],
+["Little Green Bag", "George Baker Selection", "Nederpop · jaren 60"],
+["Waterloo", "ABBA", "Pop · jaren 70"],
+["We Will Rock You", "Queen", "Rock · jaren 70"],
+["Le Freak", "Chic", "Disco · jaren 70"],
+["Sweet Home Alabama", "Lynyrd Skynyrd", "Rock · jaren 70"],
+["Highway to Hell", "AC/DC", "Rock · jaren 70"],
+["September", "Earth, Wind & Fire", "Disco · jaren 70"],
+["Take Me Home, Country Roads", "John Denver", "Country · jaren 70"],
+["Daddy Cool", "Boney M.", "Disco · jaren 70"],
+["Mississippi", "Pussycat", "Nederpop · jaren 70"],
+["Laat me", "Ramses Shaffy", "Nederlandstalig · jaren 70"],
+["The Final Countdown", "Europe", "Rock · jaren 80"],
+["Eye of the Tiger", "Survivor", "Rock · jaren 80"],
+["I Wanna Dance with Somebody", "Whitney Houston", "Pop · jaren 80"],
+["Never Gonna Give You Up", "Rick Astley", "Pop · jaren 80"],
+["Sweet Dreams (Are Made of This)", "Eurythmics", "Pop · jaren 80"],
+["Summer of '69", "Bryan Adams", "Rock · jaren 80"],
+["Footloose", "Kenny Loggins", "Rock · jaren 80"],
+["Een beetje verliefd", "André Hazes", "Levenslied · jaren 80"],
+["Is dit alles", "Doe Maar", "Nederpop · jaren 80"],
+["Barbie Girl", "Aqua", "Dance · jaren 90"],
+["Rhythm Is a Dancer", "Snap!", "Dance · jaren 90"],
+["U Can't Touch This", "MC Hammer", "Hiphop · jaren 90"],
+["My Heart Will Go On", "Céline Dion", "Ballad · jaren 90"],
+["Livin' la Vida Loca", "Ricky Martin", "Latin · jaren 90"],
+["Angels", "Robbie Williams", "Pop · jaren 90"],
+["Zombie", "The Cranberries", "Rock · jaren 90"],
+["Believe", "Cher", "Dance · jaren 90"],
+["15 miljoen mensen", "Fluitsma & Van Tijn", "Nederlandstalig · jaren 90"],
+["Lose Yourself", "Eminem", "Hiphop · jaren 00"],
+["Can't Get You Out of My Head", "Kylie Minogue", "Dance · jaren 00"],
+["Dragostea Din Tei", "O-Zone", "Dance · jaren 00"],
+["Murder on the Dancefloor", "Sophie Ellis-Bextor", "Dance · jaren 00"],
+["Complicated", "Avril Lavigne", "Pop · jaren 00"],
+["Numb", "Linkin Park", "Rock · jaren 00"],
+["Hot N Cold", "Katy Perry", "Pop · jaren 00"],
+["Bloed, zweet en tranen", "André Hazes", "Levenslied · jaren 00"],
+["Brabant", "Guus Meeuwis", "Nederlandstalig · jaren 00"],
+["Gangnam Style", "PSY", "K-pop · jaren 10"],
+["Wake Me Up", "Avicii", "Dance · jaren 10"],
+["Shake It Off", "Taylor Swift", "Pop · jaren 10"],
+["Can't Stop the Feeling!", "Justin Timberlake", "Pop · jaren 10"],
+["Believer", "Imagine Dragons", "Rock · jaren 10"],
+["Dance Monkey", "Tones and I", "Pop · jaren 10"],
+["Arcade", "Duncan Laurence", "Ballad · jaren 10"],
+["Leef", "André Hazes Jr.", "Nederlandstalig · jaren 10"],
+["Levitating", "Dua Lipa", "Pop · jaren 20"],
+["Stay", "The Kid LAROI & Justin Bieber", "Pop · jaren 20"],
+["Engelbewaarder", "Marco Schuitmaker", "Nederlandstalig · jaren 20"],
+["Beautiful Things", "Benson Boone", "Pop · jaren 20"],
+["Birds of a Feather", "Billie Eilish", "Pop · jaren 20"],
+["Golden", "HUNTR/X", "K-pop · jaren 20"]
+];
+const N=75,CARDS=30,PER=3,PLAYERS=10;
 // vaste seed: de kaarten zijn altijd hetzelfde, ook in de geprinte PDF
-let seed=20261224;
-const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-const cards=[];
-for(let k=0;k<CARDS;k++){const p=[...Array(N).keys()];for(let i=p.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[p[i],p[j]]=[p[j],p[i]]}const c=p.slice(0,24);c.splice(12,0,-1);cards.push(c)}
+const makeCards=seed=>{
+  const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},out=[];
+  for(let k=0;k<CARDS;k++){const p=[...Array(N).keys()];for(let i=p.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[p[i],p[j]]=[p[j],p[i]]}const c=p.slice(0,24);c.splice(12,0,-1);out.push(c)}
+  return out};
+// off = eerste kaartnummer min 1: bingo 1 heeft kaart 1-30, bingo 2 kaart 31-60
+const SETS=[
+  {songs:S1,cards:makeCards(20261224),off:0,pdf:'Kerstbingo-kaarten.pdf',list:'Kerstbingo van Lith 2026'},
+  {songs:S2,cards:makeCards(20261225),off:30,pdf:'Kerstbingo-kaarten-2.pdf',list:'Kerstbingo van Lith 2026 – bingo 2'}
+];
+let S=S1,cards=SETS[0].cards,OFF=0;
 const LINES=[];for(let i=0;i<5;i++){LINES.push([0,1,2,3,4].map(j=>i*5+j));LINES.push([0,1,2,3,4].map(j=>j*5+i))}LINES.push([0,6,12,18,24],[4,8,12,16,20]);
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const spUrl=i=>'https://open.spotify.com/search/'+encodeURIComponent(S[i][0]+' '+S[i][1]);
 const $=id=>document.getElementById(id);
 
-let st={v:2,drawn:[],mode:'1',names:[],view:'spel'};
+let st={v:3,game:0,games:[{drawn:[],mode:'1'},{drawn:[],mode:'1'}],names:[],view:'spel'};
+const G=()=>st.games[st.game];
+// oude opslag (één bingo) omzetten, zodat een lopend spel en de namen blijven staan
+const load=d=>{if(!d)return;if(d.v===3)st={...st,...d};else if(d.v===2){st.games[0]={drawn:d.drawn||[],mode:d.mode||'1'};st.names=d.names||[];st.view=d.view||'spel'}};
 const save=()=>{try{localStorage.setItem('kerstbingo2',JSON.stringify(st))}catch(e){}};
 const owner=c=>Math.floor(c/PER);
 const pname=p=>st.names[p]?.trim()||('Speler '+(p+1));
 
 function score(ci){
-  const set=new Set(st.drawn),c=cards[ci],hit=c.map(x=>x<0||set.has(x));
+  const set=new Set(G().drawn),c=cards[ci],hit=c.map(x=>x<0||set.has(x));
   const full=LINES.filter(l=>l.every(i=>hit[i]));
   const miss=LINES.map(l=>l.filter(i=>!hit[i]));
-  const best=st.mode==='2'?Math.min(...miss.flatMap((a,i)=>miss.slice(i+1).map(b=>new Set([...a,...b]).size))):Math.min(...miss.map(a=>a.length));
+  const best=G().mode==='2'?Math.min(...miss.flatMap((a,i)=>miss.slice(i+1).map(b=>new Set([...a,...b]).size))):Math.min(...miss.map(a=>a.length));
   const nhit=hit.filter(Boolean).length;
-  const m=st.mode;
+  const m=G().mode;
   const win=m==='25'?nhit===25:full.length>=+m;
   const need=m==='25'?25-nhit:best;
   return{hit,full,win,need,nhit};
@@ -284,35 +374,35 @@ function score(ci){
 
 function cardHTML(ci,showHits){
   const r=score(ci),winCells=new Set(r.full.flat());
-  return `<div class="bcard"><div class="hd"><b>Kerstbingo</b><span>${esc(pname(owner(ci)))} · kaart ${ci+1}</span></div><div class="g">${cards[ci].map((x,i)=>x<0?'<div class="c free">VRIJ<small>kerstster</small></div>':`<div class="c${showHits&&r.hit[i]?' hit':''}${showHits&&winCells.has(i)?' win':''}">${esc(S[x][0])}<small>${esc(S[x][1])}</small></div>`).join('')}</div></div>`;
+  return `<div class="bcard"><div class="hd"><b>Kerstbingo</b><span>${esc(pname(owner(ci)))} · kaart ${ci+1+OFF}</span></div><div class="g">${cards[ci].map((x,i)=>x<0?'<div class="c free">VRIJ<small>kerstster</small></div>':`<div class="c${showHits&&r.hit[i]?' hit':''}${showHits&&winCells.has(i)?' win':''}">${esc(S[x][0])}<small>${esc(S[x][1])}</small></div>`).join('')}</div></div>`;
 }
 
 function renderNow(){
-  const d=st.drawn,last=d[d.length-1];
+  const d=G().drawn,last=d[d.length-1];
   $('now').innerHTML=last===undefined
     ?'<div class="n">Klik op de knop om te beginnen</div><h2>Klaar voor de kerstbingo?</h2><div class="row"><button id="draw">Trek eerste liedje</button></div>'
     :`<div class="n">Liedje ${d.length} van ${N}</div><h2>${esc(S[last][0])}</h2><div class="a">${esc(S[last][1])}</div><div class="n" style="margin-top:6px">${esc(S[last][2])}</div><div class="row">${SP.ok()?'<button class="sp" id="spplay" style="border:0">▶ Speel op Spotify</button>':`<a class="sp" href="${spUrl(last)}" target="_blank" rel="noopener">▶ Zoek op Spotify</a>`}${d.length<N?'<button id="draw">Volgend liedje</button>':''}</div>`;
   const wins=cards.map((_,i)=>i).filter(i=>score(i).win);
   $('stat').innerHTML=`<div><b>${d.length}</b><span>gespeeld</span></div><div><b>${N-d.length}</b><span>nog over</span></div><div><b style="color:var(--red)">${wins.length}</b><span>kaarten met bingo</span></div>`;
-  $('leaders').innerHTML=cards.map((_,i)=>{const r=score(i);return`<button class="chip${r.win?' w':r.need===1?' c1':''}" data-c="${i}" title="${esc(pname(owner(i)))}">${i+1}</button>`}).join('');
+  $('leaders').innerHTML=cards.map((_,i)=>{const r=score(i);return`<button class="chip${r.win?' w':r.need===1?' c1':''}" data-c="${i}" title="${esc(pname(owner(i)))}">${i+1+OFF}</button>`}).join('');
   $('played').innerHTML=d.slice().reverse().map((x,k)=>`<li><span class="num">${d.length-k}</span><span style="flex:1"><span class="t">${esc(S[x][0])}</span> <span class="ar">${esc(S[x][1])}</span></span><a href="${spUrl(x)}" target="_blank" rel="noopener">Spotify</a></li>`).join('')||'<li class="muted">Nog niets gespeeld.</li>';
 }
 function renderList(){
-  const q=$('q').value.toLowerCase(),set=new Set(st.drawn);
+  const q=$('q').value.toLowerCase(),set=new Set(G().drawn);
   $('all').innerHTML=S.map((s,i)=>[s,i]).filter(([s])=>!q||(s[0]+' '+s[1]).toLowerCase().includes(q)).map(([s,i])=>`<li class="${set.has(i)?'on':''}"><span class="num">${i+1}</span><label><input type="checkbox" data-s="${i}" ${set.has(i)?'checked':''}><span><span class="t">${esc(s[0])}</span><br><span class="ar">${esc(s[1])} · ${esc(s[2])}</span></span></label><a href="${spUrl(i)}" target="_blank" rel="noopener">Spotify</a></li>`).join('');
 }
 function renderCheck(ci){
-  $('allchips').innerHTML=cards.map((_,i)=>{const r=score(i);return`<button class="chip${r.win?' w':''}" data-k="${i}">${i+1}</button>`}).join('');
+  $('allchips').innerHTML=cards.map((_,i)=>{const r=score(i);return`<button class="chip${r.win?' w':''}" data-k="${i}">${i+1+OFF}</button>`}).join('');
   if(ci==null){$('result').innerHTML='';return}
-  const r=score(ci),lbl={'1':'1 lijn','2':'2 lijnen','25':'volle kaart'}[st.mode];
+  const r=score(ci),lbl={'1':'1 lijn','2':'2 lijnen','25':'volle kaart'}[G().mode];
   const v=r.win
-    ?`<div class="verdict yes">BINGO! Kaart ${ci+1} van ${esc(pname(owner(ci)))} is goed.<small>${st.mode==='25'?'Alle 25 vakjes zijn gespeeld.':r.full.length+' volle lijn(en) — spelvorm: '+lbl+'. Goud omrande vakjes vormen de lijn.'}</small></div>`
-    :`<div class="verdict no">Nee, nog geen bingo op kaart ${ci+1} (${esc(pname(owner(ci)))}).<small>Spelvorm: ${lbl}. Nog minimaal ${r.need} liedje${r.need===1?'':'s'} nodig. ${r.nhit-1} van 24 liedjes gespeeld.</small></div>`;
+    ?`<div class="verdict yes">BINGO! Kaart ${ci+1+OFF} van ${esc(pname(owner(ci)))} is goed.<small>${G().mode==='25'?'Alle 25 vakjes zijn gespeeld.':r.full.length+' volle lijn(en) — spelvorm: '+lbl+'. Goud omrande vakjes vormen de lijn.'}</small></div>`
+    :`<div class="verdict no">Nee, nog geen bingo op kaart ${ci+1+OFF} (${esc(pname(owner(ci)))}).<small>Spelvorm: ${lbl}. Nog minimaal ${r.need} liedje${r.need===1?'':'s'} nodig. ${r.nhit-1} van 24 liedjes gespeeld.</small></div>`;
   $('result').innerHTML=v+`<div style="max-width:640px">${cardHTML(ci,true)}</div>`;
-  $('cardno').value=ci+1;
+  $('cardno').value=ci+1+OFF;
 }
 function renderPlayers(){
-  $('names').innerHTML=[...Array(PLAYERS).keys()].map(p=>`<label>Kaart ${p*3+1}–${p*3+3}<input id="nm${p}" data-p="${p}" value="${esc(st.names[p]||'')}" placeholder="Speler ${p+1}"></label>`).join('');
+  $('names').innerHTML=[...Array(PLAYERS).keys()].map(p=>`<label>Kaart ${p*3+1+OFF}–${p*3+3+OFF}<input id="nm${p}" data-p="${p}" value="${esc(st.names[p]||'')}" placeholder="Speler ${p+1}"></label>`).join('');
   renderWho();
 }
 function renderWho(){
@@ -327,23 +417,24 @@ function show(v){st.view=v;document.querySelectorAll('nav button').forEach(b=>b.
 
 function ask(t,fn){$('dlgt').textContent=t;const d=$('dlg');d.showModal();$('dlgyes').onclick=()=>{d.close();fn()};$('dlgno').onclick=()=>d.close()}
 
-function draw(){const left=[...Array(N).keys()].filter(i=>!st.drawn.includes(i));if(!left.length)return;const pick=left[Math.floor(Math.random()*left.length)];st.drawn.push(pick);save();renderAll();if(SP.ok()&&SP.auto())SP.play(pick)}
+function draw(){const left=[...Array(N).keys()].filter(i=>!G().drawn.includes(i));if(!left.length)return;const pick=left[Math.floor(Math.random()*left.length)];G().drawn.push(pick);save();renderAll();if(SP.ok()&&SP.auto())SP.play(pick)}
 
 document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
   if(t.id==='draw')draw();
-  else if(t.id==='spplay'){const d=st.drawn;if(d.length)SP.play(d[d.length-1])}
+  else if(t.id==='spplay'){const d=G().drawn;if(d.length)SP.play(d[d.length-1])}
+  else if(t.dataset.g){if(+t.dataset.g!==st.game){useGame(+t.dataset.g);save();renderPlayers();renderAll();SP.redraw()}}
   else if(t.dataset.v)show(t.dataset.v);
   else if(t.dataset.c){checking=+t.dataset.c;show('check');renderCheck(checking)}
   else if(t.dataset.k){checking=+t.dataset.k;renderCheck(checking)}
 });
-$('checkbtn').onclick=()=>{const n=parseInt($('cardno').value,10);if(n>=1&&n<=CARDS){checking=n-1;renderCheck(checking)}else $('result').innerHTML='<div class="verdict no">Vul een kaartnummer van 1 t/m 30 in.</div>'};
+$('checkbtn').onclick=()=>{const n=parseInt($('cardno').value,10),k=n-1-OFF;if(k>=0&&k<CARDS){checking=k;renderCheck(k)}else{checking=null;$('result').innerHTML=`<div class="verdict no">${n>=1&&n<=60?`Kaart ${n} hoort bij Bingo ${n>30?2:1}. Je speelt nu Bingo ${st.game+1}.<small>Wissel bovenaan van bingo of controleer het kaartnummer.</small>`:`Vul een kaartnummer van ${OFF+1} t/m ${OFF+30} in.`}</div>`}};
 $('cardno').addEventListener('keydown',e=>{if(e.key==='Enter')$('checkbtn').click()});
-$('undo').onclick=()=>{if(st.drawn.length){st.drawn.pop();save();renderAll()}};
-$('reset').onclick=()=>ask('Nieuw spel starten? Alle gespeelde liedjes worden gewist. Namen blijven bewaard.',()=>{st.drawn=[];checking=null;$('cardno').value='';save();renderAll()});
-$('mode').onchange=e=>{st.mode=e.target.value;save();renderAll()};
+$('undo').onclick=()=>{if(G().drawn.length){G().drawn.pop();save();renderAll()}};
+$('reset').onclick=()=>ask('Nieuw spel starten voor bingo '+(st.game+1)+'? Alle gespeelde liedjes van deze bingo worden gewist. Namen blijven bewaard.',()=>{G().drawn=[];checking=null;$('cardno').value='';save();renderAll()});
+$('mode').onchange=e=>{G().mode=e.target.value;save();renderAll()};
 $('q').oninput=renderList;
-$('all').addEventListener('change',e=>{const i=+e.target.dataset.s;if(e.target.checked){if(!st.drawn.includes(i))st.drawn.push(i)}else st.drawn=st.drawn.filter(x=>x!==i);save();renderAll()});
+$('all').addEventListener('change',e=>{const i=+e.target.dataset.s;if(e.target.checked){if(!G().drawn.includes(i))G().drawn.push(i)}else G().drawn=G().drawn.filter(x=>x!==i);save();renderAll()});
 $('names').addEventListener('input',e=>{const p=e.target.dataset.p;if(p==null)return;st.names[p]=e.target.value;save();renderWho();renderNow()});
 $('who').onchange=renderWho;
 
@@ -355,9 +446,9 @@ const SP=(()=>{
   const onClaude=/claude\.ai$|claudeusercontent|claude\.site/.test(location.hostname)||location.protocol==='file:';
   let c={};try{c=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
   const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}};
-  c.auto??=true;c.uris??={};
+  c.auto??=true;c.uris??={};c.pls??=[c.pl];delete c.pl;if(c.sv!==2){c.uris={};c.sv=2}
   let msg='',err=false,devices=[],busy=false,refreshing=null,turn=0;
-  const unlink=()=>{c={auto:c.auto,uris:c.uris,cid:c.cid,pl:c.pl,dev:c.dev};keep();renderNow()};
+  const unlink=()=>{c={sv:2,auto:c.auto,uris:c.uris,cid:c.cid,pls:c.pls,dev:c.dev};keep();renderNow()};
   const wait=ms=>new Promise(r=>setTimeout(r,ms));
   const say=(m,e)=>{msg=m;err=!!e;draw()};
   const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -391,15 +482,16 @@ const SP=(()=>{
       const n=norm(x.name),ar=(x.artists||[]).map(y=>norm(y.name));
       if(!ar.some(y=>y===na||y.includes(na)||na.includes(y)))continue;
       if(!n.includes(nt)&&!nt.includes(n))continue;
-      let p=10+(n===nt?3:0);
+      const bare=norm(x.name.split(/ - | \(|\[/)[0]),full=norm(a);
+      let p=10+(n===nt?3:0)+(bare===nt||n.startsWith(nt+' ')?4:0)+(ar.some(y=>y===na||y===full)?4:0);
       if(/\b(live|karaoke|instrumental|remix|acoustic|demo|sped up|slowed|mix)\b/.test(n.replace(nt,'')))p-=6;
       if(/\blive\b|karaoke/.test(norm(x.album?.name||'')))p-=4;
       if(p>ts){ts=p;top=x}
     }
     return top;
   }
-  async function uri(i){
-    const [t,a]=S[i],key=t+'|'+a;
+  async function uri(song){
+    const [t,a]=song,key=t+'|'+a;
     if(c.uris[key])return c.uris[key];
     for(const q of[`track:${t} artist:${first(a)}`,`${t} ${first(a)}`]){
       const j=await api('/search?'+new URLSearchParams({q,type:'track',limit:'10'}));
@@ -415,10 +507,10 @@ const SP=(()=>{
   };
   const NODEV='Geen actief Spotify-apparaat gevonden. Open Spotify, speel kort iets af en klik op “Apparaten vernieuwen”.';
   async function play(i){
-    const me=++turn; // klik je snel door, dan telt alleen het laatste liedje
+    const me=++turn,song=S[i]; // klik je snel door, dan telt alleen het laatste liedje
     try{
       say('Zoeken op Spotify…');
-      const u=await uri(i);
+      const u=await uri(song);
       for(let k=0;k<2;k++){
         if(!c.dev||k)await loadDevices();
         if(me!==turn)return;
@@ -426,27 +518,27 @@ const SP=(()=>{
         try{await api('/me/player/play?device_id='+encodeURIComponent(c.dev),{method:'PUT',body:JSON.stringify({uris:[u]})});break}
         catch(e){if(e.status!==404)throw e;if(k)return say(NODEV,true)}
       }
-      if(me===turn)say('▶ Speelt nu: '+S[i][0]+' – '+S[i][1]);
+      if(me===turn)say('▶ Speelt nu: '+song[0]+' – '+song[1]);
     }catch(e){if(me===turn)problem(e,'Afspelen')}
   }
   async function playlist(){
-    if(busy)return;busy=true;
+    if(busy)return;busy=true;const g=st.game,songs=S;
     try{
       const us=[],mis=[];
-      for(let i=0;i<N;i++){say('Liedjes zoeken op Spotify… '+(i+1)+' van '+N);try{us.push(await uri(i))}catch(e){if(!e.missing)throw e;mis.push(S[i][0])}}
+      for(let i=0;i<N;i++){say('Liedjes zoeken op Spotify… '+(i+1)+' van '+N);try{us.push(await uri(songs[i]))}catch(e){if(!e.missing)throw e;mis.push(songs[i][0])}}
       if(!us.length)throw new Error('geen liedjes gevonden');
       say('Afspeellijst aanmaken…');
-      const pl=await api('/me/playlists',{method:'POST',body:JSON.stringify({name:'Kerstbingo van Lith 2026',description:'Liedjes uit de Kerstbingo-app',public:false})});
+      const pl=await api('/me/playlists',{method:'POST',body:JSON.stringify({name:SETS[g].list,description:'Liedjes uit de Kerstbingo-app',public:false})});
       const b=JSON.stringify({uris:us});
       try{await api('/playlists/'+pl.id+'/items',{method:'POST',body:b})}catch(e){if(![403,404,405].includes(e.status))throw e;await api('/playlists/'+pl.id+'/tracks',{method:'POST',body:b})}
-      c.pl=pl.external_urls?.spotify||('https://open.spotify.com/playlist/'+pl.id);keep();
-      busy=false;say('Afspeellijst gemaakt met '+us.length+' van '+N+' liedjes.'+(mis.length?' Niet gevonden: '+mis.join(', ')+'.':''));
+      c.pls[g]=pl.external_urls?.spotify||('https://open.spotify.com/playlist/'+pl.id);keep();
+      busy=false;say('Afspeellijst voor bingo '+(g+1)+' gemaakt met '+us.length+' van '+N+' liedjes.'+(mis.length?' Niet gevonden: '+mis.join(', ')+'.':''));
     }catch(e){busy=false;problem(e,'Afspeellijst maken')}
   }
   function draw(){
     const el=document.getElementById('spbody');if(!el)return;
     if(onClaude){el.innerHTML='<p class="hint">Automatisch afspelen werkt in de app op <a href="https://kayvanlith.github.io/kerstbingo/" target="_blank" rel="noopener">kayvanlith.github.io/kerstbingo</a>. Hier gebruik je de Spotify-link bij elk liedje.</p>';return}
-    const st=msg?`<div class="spst${err?' err':''}">${esc(msg)}</div>`:'';
+    const note=msg?`<div class="spst${err?' err':''}">${esc(msg)}</div>`:'';
     if(!c.at){
       el.innerHTML=`<p class="hint">Koppel je Spotify (Premium nodig) en elk getrokken liedje speelt automatisch af.</p>
       <details${c.cid?'':' open'}><summary style="cursor:pointer;min-height:32px">Eenmalig instellen (5 minuten)</summary><ol class="hint" style="padding-left:20px">
@@ -454,13 +546,13 @@ const SP=(()=>{
       <li>Klik op <b>Create app</b>. Naam: Kerstbingo. Bij <b>Redirect URI</b> plak je precies:<br><code>${esc(redirect)}</code></li>
       <li>Vink <b>Web API</b> aan, ga akkoord en sla op.</li>
       <li>Kopieer de <b>Client ID</b> en plak hem hieronder.</li></ol></details>
-      <div class="row" style="margin-top:8px"><input id="spcid" placeholder="Client ID" value="${esc(c.cid||'')}" style="flex:1;min-width:200px" autocomplete="off" spellcheck="false"><button id="splogin" style="background:#1db954;color:#06210f">Koppel Spotify</button></div>${st}`;
+      <div class="row" style="margin-top:8px"><input id="spcid" placeholder="Client ID" value="${esc(c.cid||'')}" style="flex:1;min-width:200px" autocomplete="off" spellcheck="false"><button id="splogin" style="background:#1db954;color:#06210f">Koppel Spotify</button></div>${note}`;
     }else{
-      el.innerHTML=`${st||'<div class="spst">Gekoppeld met Spotify.</div>'}
+      el.innerHTML=`${note||'<div class="spst">Gekoppeld met Spotify.</div>'}
       <label class="row" style="gap:8px;cursor:pointer;min-height:44px"><input type="checkbox" id="spauto" ${c.auto?'checked':''} style="width:20px;height:20px;min-height:auto;accent-color:var(--red)"> Automatisch afspelen als ik een liedje trek</label>
       <div class="row"><select id="spdev" aria-label="Apparaat" style="flex:1;min-width:180px">${devices.length?devices.map(d=>`<option value="${esc(d.id)}" ${d.id===c.dev?'selected':''}>${esc(d.name)} (${esc(d.type)})</option>`).join(''):'<option value="">Geen apparaat gevonden</option>'}</select><button class="alt" id="spdevs">Apparaten vernieuwen</button></div>
       <p class="hint">Open Spotify eerst op het apparaat waar de muziek uit moet komen (telefoon, laptop of speaker).</p>
-      <div class="row" style="margin-top:6px"><button class="alt" id="sppl"${busy?' disabled':''}>Maak afspeellijst met alle ${N} liedjes</button>${c.pl?`<a class="sp" href="${esc(c.pl)}" target="_blank" rel="noopener">Open afspeellijst</a>`:''}<button class="alt" id="spout">Ontkoppel</button></div>`;
+      <div class="row" style="margin-top:6px"><button class="alt" id="sppl"${busy?' disabled':''}>Maak afspeellijst van bingo ${st.game+1}</button>${c.pls[st.game]?`<a class="sp" href="${esc(c.pls[st.game])}" target="_blank" rel="noopener">Open afspeellijst</a>`:''}<button class="alt" id="spout">Ontkoppel</button></div>`;
     }
   }
   async function init(){
@@ -476,20 +568,28 @@ const SP=(()=>{
   document.addEventListener('click',e=>{const id=e.target.closest('button')?.id;
     if(id==='splogin')login();
     else if(id==='spdevs')loadDevices().then(()=>say(devices.length?devices.length+(devices.length===1?' apparaat':' apparaten')+' gevonden.':'Geen apparaat gevonden. Open Spotify en speel kort iets af.',!devices.length)).catch(e=>problem(e,'Apparaten ophalen'));
-    else if(id==='sppl'){if(c.pl)ask('Je hebt al een afspeellijst gemaakt. Nog een nieuwe maken?',playlist);else playlist()}
+    else if(id==='sppl'){if(c.pls[st.game])ask('Je hebt al een afspeellijst van deze bingo gemaakt. Nog een nieuwe maken?',playlist);else playlist()}
     else if(id==='spout'){unlink();msg='';draw()}
   });
   document.addEventListener('change',e=>{if(e.target.id==='spauto'){c.auto=e.target.checked;keep()}if(e.target.id==='spdev'){c.dev=e.target.value;keep()}});
-  return{init,play,ok:()=>!onClaude&&!!c.at,auto:()=>c.auto};
+  return{init,play,redraw:()=>{if(!busy)msg='';draw()},ok:()=>!onClaude&&!!c.at,auto:()=>c.auto};
 })();
 
+function useGame(g){
+  st.game=g;({songs:S,cards,off:OFF}=SETS[g]);checking=null;
+  document.body.classList.toggle('g2',g===1);
+  document.querySelectorAll('.gsel button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===g));
+  $('mode').value=G().mode;$('cardno').value='';$('cardno').placeholder=(OFF+1)+'–'+(OFF+30);
+  $('pdf').href='https://kayvanlith.github.io/kerstbingo/'+SETS[g].pdf;$('pdfn').textContent=g+1;
+}
 function start(d){
-  try{const ls=JSON.parse(localStorage.getItem('kerstbingo2')||'null');if(ls)st={...st,...ls}}catch(e){}
-  if(d&&d.drawn&&d.v===2)st={...st,...d};
-  $('mode').value=st.mode;
-  if(location.hash==='#print'){
+  try{const ls=JSON.parse(localStorage.getItem('kerstbingo2')||'null');load(ls)}catch(e){}
+  if(d&&d.v)load(d);
+  const pr=location.hash.match(/^#print(2?)$/);
+  useGame(pr?(pr[1]?1:0):st.game);
+  if(pr){
     document.body.classList.add('print');
-    $('printout').innerHTML=[...Array(PLAYERS).keys()].map(p=>`<div class="pg"><div class="who">${esc(pname(p))}<span>Kerstbingo · kaart ${p*3+1}, ${p*3+2} en ${p*3+3}</span></div>${[0,1,2].map(k=>cardHTML(p*3+k,false)).join('')}</div>`).join('');
+    $('printout').innerHTML=[...Array(PLAYERS).keys()].map(p=>`<div class="pg"><div class="who">${esc(pname(p))}<span>Kerstbingo · kaart ${p*3+1+OFF}, ${p*3+2+OFF} en ${p*3+3+OFF}</span></div>${[0,1,2].map(k=>cardHTML(p*3+k,false)).join('')}</div>`).join('');
     return;
   }
   renderPlayers();renderAll();show(st.view||'spel');SP.init();
