@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kerstbingo</title>
-<meta name="claude:search" content="Twee muziekbingo's voor kerst met elk 75 bekende liedjes uit alle genres en decennia, plus kerstklassiekers, en elk 30 kaarten voor 10 spelers. De spelleider trekt liedjes, opent ze in Spotify en controleert per kaartnummer of er bingo is. Donkergroen en rood, met printbare kaarten.">
+<meta name="claude:search" content="Vijf muziekbingo's (twee voor kerst, drie voor het hele jaar) met elk 75 bekende liedjes uit alle genres en decennia en elk 30 kaarten voor 10 spelers. De spelleider trekt liedjes, opent ze in Spotify en controleert per kaartnummer of er bingo is. Donkergroen en rood, met printbare kaarten.">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f4d34">
 <link rel="icon" href="icon-192.png">
@@ -33,8 +33,9 @@ header .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-item
 header h1{font-size:clamp(34px,6vw,52px)}
 header p{margin:4px 0 14px;opacity:.85}
 .gsel{display:flex;gap:4px;padding:4px;margin-bottom:12px;border-radius:14px;background:#0003;position:relative}
-.gsel button{background:transparent;color:#fff}.gsel button[aria-pressed=true]{background:#fff;color:#11241b}
-body.g2{--head:#a50d25}
+.gsel{align-items:center}.gsel span{padding:0 6px 0 10px;font-weight:800}.gsel button{background:transparent;color:#fff;min-width:44px;padding:0 10px}.gsel button[aria-pressed=true]{background:#fff;color:#11241b}
+body.g2{--head:#a50d25}body.g3{--head:#1d4380}body.g4{--head:#5b2a86}body.g5{--head:#9a430a}
+body:is(.g3,.g4,.g5){--now:var(--head)}body:is(.g3,.g4,.g5) .snow{display:none}
 nav{display:flex;gap:4px;max-width:1240px;margin:8px auto 0;overflow-x:auto}
 nav button{background:transparent;border-radius:10px 10px 0 0;color:#fff;opacity:.8;flex:none}
 nav button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
@@ -45,13 +46,13 @@ section[hidden]{display:none}
 @media(max-width:600px){nav{gap:2px}nav button{flex:1 1 auto;padding:4px;font-size:13px;line-height:1.15;min-width:min-content}}
 @media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
-.now{background:var(--red);color:#fff;border:0;text-align:center;padding:28px 18px}
+.now{background:var(--now,var(--red));color:#fff;border:0;text-align:center;padding:28px 18px}
 .now .n{font-weight:800;opacity:.85}
 .now h2{font-size:clamp(30px,5vw,46px);margin:8px 0 4px}
 .now .a{font-size:20px;opacity:.95}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .now .row{justify-content:center;margin-top:20px}
-.now button:not(.sp){background:#fff;color:var(--red)}
+.now button:not(.sp){background:#fff;color:var(--now,var(--red))}
 .spst{font-size:14px;margin:8px 0;padding:10px 12px;border-radius:10px;background:light-dark(#eef6f0,#0f2a1f)}.spst.err{background:light-dark(#fde8eb,#3a1218)}
 .sp{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:#1db954;color:#06210f;font-weight:800;text-decoration:none}
 .stat{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0 4px}
@@ -110,8 +111,8 @@ body.print{background:#fff;color:#11241b}
 <header>
   <svg class="snow" aria-hidden="true" width="100%" height="100%"><defs><pattern id="s" width="90" height="70" patternUnits="userSpaceOnUse"><circle cx="10" cy="12" r="2" fill="#fff"/><circle cx="55" cy="30" r="3" fill="#fff"/><circle cx="30" cy="58" r="1.6" fill="#fff"/><circle cx="80" cy="8" r="1.3" fill="#fff"/></pattern></defs><rect width="100%" height="100%" fill="url(#s)"/></svg>
   <div class="in">
-    <div><h1>Kerstbingo</h1><p>2 bingo's met elk 75 liedjes · 10 spelers · 3 kaarten per persoon</p></div>
-    <div class="gsel" role="group" aria-label="Kies bingo"><button data-g="0">Bingo 1</button><button data-g="1">Bingo 2</button></div>
+    <div><h1 id="ttl">Kerstbingo</h1><p id="sub"></p></div>
+    <div class="gsel" role="group" aria-label="Kies bingo"><span>Bingo</span><button data-g="0" aria-label="Bingo 1">1</button><button data-g="1" aria-label="Bingo 2">2</button><button data-g="2" aria-label="Bingo 3">3</button><button data-g="3" aria-label="Bingo 4">4</button><button data-g="4" aria-label="Bingo 5">5</button></div>
   </div>
   <nav role="tablist">
     <button role="tab" data-v="spel" aria-selected="true">Spelen</button>
@@ -161,7 +162,7 @@ body.print{background:#fff;color:#11241b}
   <section id="v-kaarten" hidden>
     <div class="panel">
       <b>Namen van de spelers</b>
-      <p class="hint">De namen gelden voor beide bingo's. <a id="pdf" href="https://kayvanlith.github.io/kerstbingo/Kerstbingo-kaarten.pdf" target="_blank" rel="noopener">Download de printbare PDF van bingo <span id="pdfn">1</span></a> met 30 kaarten (één A4 per speler).</p>
+      <p class="hint">De namen gelden voor alle bingo's. <a id="pdf" href="https://kayvanlith.github.io/kerstbingo/Kerstbingo-kaarten.pdf" target="_blank" rel="noopener">Download de printbare PDF van bingo <span id="pdfn">1</span></a> met 30 kaarten (één A4 per speler).</p>
       <div class="names" id="names"></div>
     </div>
     <div class="row" style="margin-top:18px"><label for="who"><b>Bekijk kaarten van</b></label><select id="who"></select></div>
@@ -334,17 +335,248 @@ const S2=[
 ["Birds of a Feather", "Billie Eilish", "Pop · jaren 20"],
 ["Golden", "HUNTR/X", "K-pop · jaren 20"]
 ];
+const S3=[
+["Blue Suede Shoes", "Elvis Presley", "Rock-'n-roll · jaren 50"],
+["Be-Bop-A-Lula", "Gene Vincent", "Rock-'n-roll · jaren 50"],
+["Rockin' Robin", "Bobby Day", "Rock-'n-roll · jaren 50"],
+["Day-O (The Banana Boat Song)", "Harry Belafonte", "Calypso · jaren 50"],
+["Mack the Knife", "Bobby Darin", "Swing · jaren 50"],
+["Kom van dat dak af", "Peter Koelewijn", "Nederlandstalig · jaren 50"],
+["Yesterday", "The Beatles", "Pop · jaren 60"],
+["Surfin' U.S.A.", "The Beach Boys", "Pop · jaren 60"],
+["Hit the Road Jack", "Ray Charles", "Soul · jaren 60"],
+["The House of the Rising Sun", "The Animals", "Rock · jaren 60"],
+["Dancing in the Street", "Martha Reeves & The Vandellas", "Soul · jaren 60"],
+["Proud Mary", "Creedence Clearwater Revival", "Rock · jaren 60"],
+["Suspicious Minds", "Elvis Presley", "Pop · jaren 60"],
+["Downtown", "Petula Clark", "Pop · jaren 60"],
+["Non, je ne regrette rien", "Édith Piaf", "Chanson · jaren 60"],
+["Spiegelbeeld", "Willeke Alberti", "Nederlandstalig · jaren 60"],
+["Het land van Maas en Waal", "Boudewijn de Groot", "Nederlandstalig · jaren 60"],
+["Let It Be", "The Beatles", "Pop · jaren 70"],
+["Mamma Mia", "ABBA", "Pop · jaren 70"],
+["Don't Stop Me Now", "Queen", "Rock · jaren 70"],
+["Night Fever", "Bee Gees", "Disco · jaren 70"],
+["Dreams", "Fleetwood Mac", "Rock · jaren 70"],
+["Love Is in the Air", "John Paul Young", "Disco · jaren 70"],
+["Born to Be Alive", "Patrick Hernandez", "Disco · jaren 70"],
+["Smoke on the Water", "Deep Purple", "Rock · jaren 70"],
+["Tiger Feet", "Mud", "Glamrock · jaren 70"],
+["No Woman, No Cry", "Bob Marley & The Wailers", "Reggae · jaren 70"],
+["Ding-A-Dong", "Teach-In", "Nederpop · jaren 70"],
+["Malle Babbe", "Rob de Nijs", "Nederlandstalig · jaren 70"],
+["Meisjes met rode haren", "Arne Jansen", "Nederlandstalig · jaren 70"],
+["Thriller", "Michael Jackson", "Pop · jaren 80"],
+["Material Girl", "Madonna", "Pop · jaren 80"],
+["Jump", "Van Halen", "Rock · jaren 80"],
+["99 Luftballons", "Nena", "Pop · jaren 80"],
+["Walking on Sunshine", "Katrina & The Waves", "Pop · jaren 80"],
+["Purple Rain", "Prince", "Rock · jaren 80"],
+["With or Without You", "U2", "Rock · jaren 80"],
+["Red Red Wine", "UB40", "Reggae · jaren 80"],
+["Flashdance... What a Feeling", "Irene Cara", "Pop · jaren 80"],
+["Down Under", "Men at Work", "Rock · jaren 80"],
+["België", "Het Goede Doel", "Nederpop · jaren 80"],
+["Annabel", "Hans de Booij", "Nederpop · jaren 80"],
+["De bom", "Doe Maar", "Nederpop · jaren 80"],
+["Everybody (Backstreet's Back)", "Backstreet Boys", "Pop · jaren 90"],
+["What Is Love", "Haddaway", "Dance · jaren 90"],
+["No Limit", "2 Unlimited", "Dance · jaren 90"],
+["Torn", "Natalie Imbruglia", "Pop · jaren 90"],
+["Losing My Religion", "R.E.M.", "Rock · jaren 90"],
+["Ironic", "Alanis Morissette", "Rock · jaren 90"],
+["Gangsta's Paradise", "Coolio", "Hiphop · jaren 90"],
+["I Will Always Love You", "Whitney Houston", "Ballad · jaren 90"],
+["Tubthumping", "Chumbawamba", "Pop · jaren 90"],
+["Genie in a Bottle", "Christina Aguilera", "Pop · jaren 90"],
+["Vlieg met me mee", "Paul de Leeuw", "Nederlandstalig · jaren 90"],
+["Blauw", "The Scene", "Nederpop · jaren 90"],
+["Toxic", "Britney Spears", "Pop · jaren 00"],
+["Rehab", "Amy Winehouse", "Soul · jaren 00"],
+["In Da Club", "50 Cent", "Hiphop · jaren 00"],
+["Clocks", "Coldplay", "Rock · jaren 00"],
+["Bring Me to Life", "Evanescence", "Rock · jaren 00"],
+["Whenever, Wherever", "Shakira", "Latin · jaren 00"],
+["Single Ladies (Put a Ring on It)", "Beyoncé", "Pop · jaren 00"],
+["Heb je even voor mij", "Frans Bauer", "Levenslied · jaren 00"],
+["Mijn houten hart", "De Poema's", "Nederpop · jaren 00"],
+["Someone Like You", "Adele", "Ballad · jaren 10"],
+["Party Rock Anthem", "LMFAO", "Dance · jaren 10"],
+["Get Lucky", "Daft Punk", "Disco · jaren 10"],
+["Sorry", "Justin Bieber", "Pop · jaren 10"],
+["Counting Stars", "OneRepublic", "Pop · jaren 10"],
+["Havana", "Camila Cabello", "Latin · jaren 10"],
+["Parijs", "Kenny B", "Nederlandstalig · jaren 10"],
+["good 4 u", "Olivia Rodrigo", "Rock · jaren 20"],
+["Anti-Hero", "Taylor Swift", "Pop · jaren 20"],
+["Bad Habits", "Ed Sheeran", "Pop · jaren 20"],
+["Terug in de tijd", "Yves Berendse", "Nederlandstalig · jaren 20"]
+];
+const S4=[
+["Hound Dog", "Elvis Presley", "Rock-'n-roll · jaren 50"],
+["Peggy Sue", "Buddy Holly", "Rock-'n-roll · jaren 50"],
+["Come Fly with Me", "Frank Sinatra", "Swing · jaren 50"],
+["Only You (And You Alone)", "The Platters", "Ballad · jaren 50"],
+["Lollipop", "The Chordettes", "Pop · jaren 50"],
+["Een beetje", "Teddy Scholten", "Nederlandstalig · jaren 50"],
+["Help!", "The Beatles", "Pop · jaren 60"],
+["Good Vibrations", "The Beach Boys", "Pop · jaren 60"],
+["I Got You (I Feel Good)", "James Brown", "Soul · jaren 60"],
+["Paint It, Black", "The Rolling Stones", "Rock · jaren 60"],
+["Mrs. Robinson", "Simon & Garfunkel", "Folk · jaren 60"],
+["Bad Moon Rising", "Creedence Clearwater Revival", "Rock · jaren 60"],
+["Can't Help Falling in Love", "Elvis Presley", "Ballad · jaren 60"],
+["I Heard It Through the Grapevine", "Marvin Gaye", "Soul · jaren 60"],
+["Katinka", "De Spelbrekers", "Nederlandstalig · jaren 60"],
+["Testament", "Boudewijn de Groot", "Nederlandstalig · jaren 60"],
+["Ma Belle Amie", "Tee Set", "Nederpop · jaren 60"],
+["Fernando", "ABBA", "Pop · jaren 70"],
+["We Are the Champions", "Queen", "Rock · jaren 70"],
+["Don't Stop 'Til You Get Enough", "Michael Jackson", "Disco · jaren 70"],
+["How Deep Is Your Love", "Bee Gees", "Ballad · jaren 70"],
+["Go Your Own Way", "Fleetwood Mac", "Rock · jaren 70"],
+["Stairway to Heaven", "Led Zeppelin", "Rock · jaren 70"],
+["Imagine", "John Lennon", "Pop · jaren 70"],
+["Lean on Me", "Bill Withers", "Soul · jaren 70"],
+["Ring My Bell", "Anita Ward", "Disco · jaren 70"],
+["Hot Stuff", "Donna Summer", "Disco · jaren 70"],
+["Rasputin", "Boney M.", "Disco · jaren 70"],
+["'t Kleine café aan de haven", "Vader Abraham", "Levenslied · jaren 70"],
+["Huilen is voor jou te laat", "Corry & de Rekels", "Levenslied · jaren 70"],
+["Beat It", "Michael Jackson", "Pop · jaren 80"],
+["Holiday", "Madonna", "Pop · jaren 80"],
+["The Power of Love", "Huey Lewis & The News", "Rock · jaren 80"],
+["Relax", "Frankie Goes to Hollywood", "Dance · jaren 80"],
+["Wake Me Up Before You Go-Go", "Wham!", "Pop · jaren 80"],
+["Every Breath You Take", "The Police", "Rock · jaren 80"],
+["Born in the U.S.A.", "Bruce Springsteen", "Rock · jaren 80"],
+["Karma Chameleon", "Culture Club", "Pop · jaren 80"],
+["Forever Young", "Alphaville", "Pop · jaren 80"],
+["You Can Call Me Al", "Paul Simon", "Pop · jaren 80"],
+["You Spin Me Round (Like a Record)", "Dead or Alive", "Dance · jaren 80"],
+["Over de muur", "Klein Orkest", "Nederpop · jaren 80"],
+["Ik voel me zo verdomd alleen", "Danny de Munk", "Nederlandstalig · jaren 80"],
+["Saturday Night", "Whigfield", "Dance · jaren 90"],
+["The Rhythm of the Night", "Corona", "Dance · jaren 90"],
+["Basket Case", "Green Day", "Rock · jaren 90"],
+["Don't Look Back in Anger", "Oasis", "Rock · jaren 90"],
+["Under the Bridge", "Red Hot Chili Peppers", "Rock · jaren 90"],
+["Nothing Compares 2 U", "Sinéad O'Connor", "Ballad · jaren 90"],
+["Ice Ice Baby", "Vanilla Ice", "Hiphop · jaren 90"],
+["Man! I Feel Like a Woman!", "Shania Twain", "Country · jaren 90"],
+["Killing Me Softly With His Song", "Fugees", "Hiphop · jaren 90"],
+["Better Off Alone", "Alice Deejay", "Dance · jaren 90"],
+["Per spoor (Kedeng kedeng)", "Guus Meeuwis & Vagant", "Nederlandstalig · jaren 90"],
+["Iedereen is van de wereld", "The Scene", "Nederpop · jaren 90"],
+["Bad Romance", "Lady Gaga", "Pop · jaren 00"],
+["Fix You", "Coldplay", "Rock · jaren 00"],
+["The Ketchup Song (Aserejé)", "Las Ketchup", "Latin · jaren 00"],
+["Low", "Flo Rida", "Hiphop · jaren 00"],
+["I'm Yours", "Jason Mraz", "Pop · jaren 00"],
+["Since U Been Gone", "Kelly Clarkson", "Pop · jaren 00"],
+["Kryptonite", "3 Doors Down", "Rock · jaren 00"],
+["SexyBack", "Justin Timberlake", "Pop · jaren 00"],
+["Viva Hollandia", "Wolter Kroes", "Nederlandstalig · jaren 00"],
+["Firework", "Katy Perry", "Pop · jaren 10"],
+["Moves Like Jagger", "Maroon 5", "Pop · jaren 10"],
+["Call Me Maybe", "Carly Rae Jepsen", "Pop · jaren 10"],
+["Thinking Out Loud", "Ed Sheeran", "Ballad · jaren 10"],
+["Titanium", "David Guetta & Sia", "Dance · jaren 10"],
+["bad guy", "Billie Eilish", "Pop · jaren 10"],
+["Zoutelande", "BLØF & Geike Arnaert", "Nederlandstalig · jaren 10"],
+["greedy", "Tate McRae", "Pop · jaren 20"],
+["Save Your Tears", "The Weeknd", "Pop · jaren 20"],
+["Lose Control", "Teddy Swims", "Soul · jaren 20"],
+["Europapa", "Joost", "Dance · jaren 20"]
+];
+const S5=[
+["Love Me Tender", "Elvis Presley", "Ballad · jaren 50"],
+["That'll Be the Day", "Buddy Holly & The Crickets", "Rock-'n-roll · jaren 50"],
+["Long Tall Sally", "Little Richard", "Rock-'n-roll · jaren 50"],
+["Sixteen Tons", "Tennessee Ernie Ford", "Country · jaren 50"],
+["Sway", "Dean Martin", "Swing · jaren 50"],
+["Smoke Gets in Your Eyes", "The Platters", "Ballad · jaren 50"],
+["She Loves You", "The Beatles", "Pop · jaren 60"],
+["Unchained Melody", "The Righteous Brothers", "Ballad · jaren 60"],
+["Be My Baby", "The Ronettes", "Pop · jaren 60"],
+["California Dreamin'", "The Mamas & The Papas", "Pop · jaren 60"],
+["Ring of Fire", "Johnny Cash", "Country · jaren 60"],
+["You Can't Hurry Love", "The Supremes", "Soul · jaren 60"],
+["The Twist", "Chubby Checker", "Rock-'n-roll · jaren 60"],
+["Born to Be Wild", "Steppenwolf", "Rock · jaren 60"],
+["(Sittin' On) The Dock of the Bay", "Otis Redding", "Soul · jaren 60"],
+["Ain't No Mountain High Enough", "Marvin Gaye & Tammi Terrell", "Soul · jaren 60"],
+["Sofietje", "Johnny Lion", "Nederlandstalig · jaren 60"],
+["Gimme! Gimme! Gimme!", "ABBA", "Disco · jaren 70"],
+["Somebody to Love", "Queen", "Rock · jaren 70"],
+["You Should Be Dancing", "Bee Gees", "Disco · jaren 70"],
+["Superstition", "Stevie Wonder", "Funk · jaren 70"],
+["Piano Man", "Billy Joel", "Pop · jaren 70"],
+["Your Song", "Elton John", "Ballad · jaren 70"],
+["Walk on the Wild Side", "Lou Reed", "Rock · jaren 70"],
+["Heart of Glass", "Blondie", "Pop · jaren 70"],
+["Jolene", "Dolly Parton", "Country · jaren 70"],
+["Ain't No Sunshine", "Bill Withers", "Soul · jaren 70"],
+["Ma Baker", "Boney M.", "Disco · jaren 70"],
+["How Do You Do", "Mouth & MacNeal", "Nederpop · jaren 70"],
+["Manuela", "Jacques Herb", "Levenslied · jaren 70"],
+["La Isla Bonita", "Madonna", "Pop · jaren 80"],
+["Tainted Love", "Soft Cell", "Pop · jaren 80"],
+["Don't You (Forget About Me)", "Simple Minds", "Rock · jaren 80"],
+["Another One Bites the Dust", "Queen", "Rock · jaren 80"],
+["What's Love Got to Do with It", "Tina Turner", "Pop · jaren 80"],
+["Here I Go Again", "Whitesnake", "Rock · jaren 80"],
+["The Look", "Roxette", "Pop · jaren 80"],
+["I'm So Excited", "The Pointer Sisters", "Pop · jaren 80"],
+["Careless Whisper", "George Michael", "Ballad · jaren 80"],
+["I Love Rock 'n' Roll", "Joan Jett & The Blackhearts", "Rock · jaren 80"],
+["Don't Worry, Be Happy", "Bobby McFerrin", "Pop · jaren 80"],
+["Oude Maasweg", "The Amazing Stroopwafels", "Nederlandstalig · jaren 80"],
+["Sinds 1 dag of 2 (32 jaar)", "Doe Maar", "Nederpop · jaren 80"],
+["(Everything I Do) I Do It for You", "Bryan Adams", "Ballad · jaren 90"],
+["Be My Lover", "La Bouche", "Dance · jaren 90"],
+["Mr. Vain", "Culture Beat", "Dance · jaren 90"],
+["Creep", "Radiohead", "Rock · jaren 90"],
+["Enter Sandman", "Metallica", "Metal · jaren 90"],
+["No Scrubs", "TLC", "R&B · jaren 90"],
+["Song 2", "Blur", "Rock · jaren 90"],
+["Jump Around", "House of Pain", "Hiphop · jaren 90"],
+["The Sign", "Ace of Base", "Pop · jaren 90"],
+["Bitter Sweet Symphony", "The Verve", "Rock · jaren 90"],
+["Kiss from a Rose", "Seal", "Ballad · jaren 90"],
+["Banger hart", "Rob de Nijs", "Nederlandstalig · jaren 90"],
+["Where Is the Love?", "Black Eyed Peas", "Hiphop · jaren 00"],
+["Just Dance", "Lady Gaga", "Pop · jaren 00"],
+["Crazy", "Gnarls Barkley", "Soul · jaren 00"],
+["Boulevard of Broken Dreams", "Green Day", "Rock · jaren 00"],
+["Take Me Out", "Franz Ferdinand", "Rock · jaren 00"],
+["Sk8er Boi", "Avril Lavigne", "Pop · jaren 00"],
+["Yeah!", "Usher", "R&B · jaren 00"],
+["Halo", "Beyoncé", "Ballad · jaren 00"],
+["Geef mij je angst", "Guus Meeuwis", "Nederlandstalig · jaren 00"],
+["Royals", "Lorde", "Pop · jaren 10"],
+["Roar", "Katy Perry", "Pop · jaren 10"],
+["Locked Out of Heaven", "Bruno Mars", "Pop · jaren 10"],
+["All of Me", "John Legend", "Ballad · jaren 10"],
+["Radioactive", "Imagine Dragons", "Rock · jaren 10"],
+["Somebody That I Used to Know", "Gotye & Kimbra", "Pop · jaren 10"],
+["Calm After the Storm", "The Common Linnets", "Country · jaren 10"],
+["Houdini", "Dua Lipa", "Dance · jaren 20"],
+["Too Sweet", "Hozier", "Rock · jaren 20"],
+["A Bar Song (Tipsy)", "Shaboozey", "Country · jaren 20"],
+["Die With a Smile", "Lady Gaga & Bruno Mars", "Pop · jaren 20"]
+];
 const N=75,CARDS=30,PER=3,PLAYERS=10;
 // vaste seed: de kaarten zijn altijd hetzelfde, ook in de geprinte PDF
 const makeCards=seed=>{
   const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},out=[];
   for(let k=0;k<CARDS;k++){const p=[...Array(N).keys()];for(let i=p.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[p[i],p[j]]=[p[j],p[i]]}const c=p.slice(0,24);c.splice(12,0,-1);out.push(c)}
   return out};
-// off = eerste kaartnummer min 1: bingo 1 heeft kaart 1-30, bingo 2 kaart 31-60
-const SETS=[
-  {songs:S1,cards:makeCards(20261224),off:0,pdf:'Kerstbingo-kaarten.pdf',list:'Kerstbingo van Lith 2026'},
-  {songs:S2,cards:makeCards(20261225),off:30,pdf:'Kerstbingo-kaarten-2.pdf',list:'Kerstbingo van Lith 2026 – bingo 2'}
-];
+// Bingo 1 en 2 zijn kerst, 3 t/m 5 niet. Elke bingo heeft 30 eigen kaarten: 1-30, 31-60, 61-90, 91-120, 121-150.
+// Verander de volgorde van de liedjes of de seeds niet: dan kloppen de geprinte kaarten niet meer.
+const SETS=[S1,S2,S3,S4,S5].map((songs,i)=>({songs,cards:makeCards(20261224+i),off:i*CARDS,name:i<2?'Kerstbingo':'Muziekbingo',
+  pdf:i<2?`Kerstbingo-kaarten${i?'-2':''}.pdf`:`Muziekbingo-kaarten-${i+1}.pdf`,
+  list:i<2?'Kerstbingo van Lith 2026'+(i?' – bingo 2':''):`Muziekbingo van Lith – bingo ${i+1}`}));
 let S=S1,cards=SETS[0].cards,OFF=0;
 const LINES=[];for(let i=0;i<5;i++){LINES.push([0,1,2,3,4].map(j=>i*5+j));LINES.push([0,1,2,3,4].map(j=>j*5+i))}LINES.push([0,6,12,18,24],[4,8,12,16,20]);
 
@@ -352,10 +584,10 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const spUrl=i=>'https://open.spotify.com/search/'+encodeURIComponent(S[i][0]+' '+S[i][1]);
 const $=id=>document.getElementById(id);
 
-let st={v:3,game:0,games:[{drawn:[],mode:'1'},{drawn:[],mode:'1'}],names:[],view:'spel'};
+let st={v:3,game:0,games:SETS.map(()=>({drawn:[],mode:'1'})),names:[],view:'spel'};
 const G=()=>st.games[st.game];
 // oude opslag (één bingo) omzetten, zodat een lopend spel en de namen blijven staan
-const load=d=>{if(!d)return;if(d.v===3)st={...st,...d};else if(d.v===2){st.games[0]={drawn:d.drawn||[],mode:d.mode||'1'};st.names=d.names||[];st.view=d.view||'spel'}};
+const load=d=>{if(!d)return;if(d.v===3)st={...st,...d,games:st.games.map((g,i)=>d.games?.[i]||g)};else if(d.v===2){st.games[0]={drawn:d.drawn||[],mode:d.mode||'1'};st.names=d.names||[];st.view=d.view||'spel'}};
 const save=()=>{try{localStorage.setItem('kerstbingo2',JSON.stringify(st))}catch(e){}};
 const owner=c=>Math.floor(c/PER);
 const pname=p=>st.names[p]?.trim()||('Speler '+(p+1));
@@ -374,13 +606,13 @@ function score(ci){
 
 function cardHTML(ci,showHits){
   const r=score(ci),winCells=new Set(r.full.flat());
-  return `<div class="bcard"><div class="hd"><b>Kerstbingo</b><span>${esc(pname(owner(ci)))} · kaart ${ci+1+OFF}</span></div><div class="g">${cards[ci].map((x,i)=>x<0?'<div class="c free">VRIJ<small>kerstster</small></div>':`<div class="c${showHits&&r.hit[i]?' hit':''}${showHits&&winCells.has(i)?' win':''}">${esc(S[x][0])}<small>${esc(S[x][1])}</small></div>`).join('')}</div></div>`;
+  return `<div class="bcard"><div class="hd"><b>${SETS[st.game].name}</b><span>${esc(pname(owner(ci)))} · kaart ${ci+1+OFF}</span></div><div class="g">${cards[ci].map((x,i)=>x<0?`<div class="c free">VRIJ<small>${st.game<2?'kerstster':'gratis vakje'}</small></div>`:`<div class="c${showHits&&r.hit[i]?' hit':''}${showHits&&winCells.has(i)?' win':''}">${esc(S[x][0])}<small>${esc(S[x][1])}</small></div>`).join('')}</div></div>`;
 }
 
 function renderNow(){
   const d=G().drawn,last=d[d.length-1];
   $('now').innerHTML=last===undefined
-    ?'<div class="n">Klik op de knop om te beginnen</div><h2>Klaar voor de kerstbingo?</h2><div class="row"><button id="draw">Trek eerste liedje</button></div>'
+    ?`<div class="n">Klik op de knop om te beginnen</div><h2>Klaar voor de ${SETS[st.game].name.toLowerCase()}?</h2><div class="row"><button id="draw">Trek eerste liedje</button></div>`
     :`<div class="n">Liedje ${d.length} van ${N}</div><h2>${esc(S[last][0])}</h2><div class="a">${esc(S[last][1])}</div><div class="n" style="margin-top:6px">${esc(S[last][2])}</div><div class="row">${SP.ok()?'<button class="sp" id="spplay" style="border:0">▶ Speel op Spotify</button>':`<a class="sp" href="${spUrl(last)}" target="_blank" rel="noopener">▶ Zoek op Spotify</a>`}${d.length<N?'<button id="draw">Volgend liedje</button>':''}</div>`;
   const wins=cards.map((_,i)=>i).filter(i=>score(i).win);
   $('stat').innerHTML=`<div><b>${d.length}</b><span>gespeeld</span></div><div><b>${N-d.length}</b><span>nog over</span></div><div><b style="color:var(--red)">${wins.length}</b><span>kaarten met bingo</span></div>`;
@@ -428,7 +660,7 @@ document.addEventListener('click',e=>{
   else if(t.dataset.c){checking=+t.dataset.c;show('check');renderCheck(checking)}
   else if(t.dataset.k){checking=+t.dataset.k;renderCheck(checking)}
 });
-$('checkbtn').onclick=()=>{const n=parseInt($('cardno').value,10),k=n-1-OFF;if(k>=0&&k<CARDS){checking=k;renderCheck(k)}else{checking=null;$('result').innerHTML=`<div class="verdict no">${n>=1&&n<=60?`Kaart ${n} hoort bij Bingo ${n>30?2:1}. Je speelt nu Bingo ${st.game+1}.<small>Wissel bovenaan van bingo of controleer het kaartnummer.</small>`:`Vul een kaartnummer van ${OFF+1} t/m ${OFF+30} in.`}</div>`}};
+$('checkbtn').onclick=()=>{const n=parseInt($('cardno').value,10),k=n-1-OFF;if(k>=0&&k<CARDS){checking=k;renderCheck(k)}else{checking=null;$('result').innerHTML=`<div class="verdict no">${n>=1&&n<=SETS.length*CARDS?`Kaart ${n} hoort bij Bingo ${Math.ceil(n/CARDS)}. Je speelt nu Bingo ${st.game+1}.<small>Wissel bovenaan van bingo of controleer het kaartnummer.</small>`:`Vul een kaartnummer van ${OFF+1} t/m ${OFF+30} in.`}</div>`}};
 $('cardno').addEventListener('keydown',e=>{if(e.key==='Enter')$('checkbtn').click()});
 $('undo').onclick=()=>{if(G().drawn.length){G().drawn.pop();save();renderAll()}};
 $('reset').onclick=()=>ask('Nieuw spel starten voor bingo '+(st.game+1)+'? Alle gespeelde liedjes van deze bingo worden gewist. Namen blijven bewaard.',()=>{G().drawn=[];checking=null;$('cardno').value='';save();renderAll()});
@@ -577,7 +809,8 @@ const SP=(()=>{
 
 function useGame(g){
   st.game=g;({songs:S,cards,off:OFF}=SETS[g]);checking=null;
-  document.body.classList.toggle('g2',g===1);
+  SETS.forEach((_,i)=>document.body.classList.toggle('g'+(i+1),i===g));
+  $('ttl').textContent=SETS[g].name;$('sub').textContent=`Bingo ${g+1}: 75 liedjes${g<2?', met kerst':''} · kaart ${OFF+1}–${OFF+CARDS}`;
   document.querySelectorAll('.gsel button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===g));
   $('mode').value=G().mode;$('cardno').value='';$('cardno').placeholder=(OFF+1)+'–'+(OFF+30);
   $('pdf').href='https://kayvanlith.github.io/kerstbingo/'+SETS[g].pdf;$('pdfn').textContent=g+1;
@@ -585,11 +818,11 @@ function useGame(g){
 function start(d){
   try{const ls=JSON.parse(localStorage.getItem('kerstbingo2')||'null');load(ls)}catch(e){}
   if(d&&d.v)load(d);
-  const pr=location.hash.match(/^#print(2?)$/);
-  useGame(pr?(pr[1]?1:0):st.game);
+  const pr=location.hash.match(/^#print([1-5]?)$/);
+  useGame(pr?(pr[1]||1)-1:st.game);
   if(pr){
     document.body.classList.add('print');
-    $('printout').innerHTML=[...Array(PLAYERS).keys()].map(p=>`<div class="pg"><div class="who">${esc(pname(p))}<span>Kerstbingo · kaart ${p*3+1+OFF}, ${p*3+2+OFF} en ${p*3+3+OFF}</span></div>${[0,1,2].map(k=>cardHTML(p*3+k,false)).join('')}</div>`).join('');
+    $('printout').innerHTML=[...Array(PLAYERS).keys()].map(p=>`<div class="pg"><div class="who">${esc(pname(p))}<span>${SETS[st.game].name} · kaart ${p*3+1+OFF}, ${p*3+2+OFF} en ${p*3+3+OFF}</span></div>${[0,1,2].map(k=>cardHTML(p*3+k,false)).join('')}</div>`).join('');
     return;
   }
   renderPlayers();renderAll();show(st.view||'spel');SP.init();

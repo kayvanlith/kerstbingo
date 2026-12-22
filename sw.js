@@ -1,4 +1,4 @@
-const P='kerstbingo-',C=P+'v5',F=['./','index.html','manifest.json','icon-192.png','icon-512.png','apple-touch-icon.png','Kerstbingo-kaarten.pdf','Kerstbingo-kaarten-2.pdf'];
+const P='kerstbingo-',C=P+'v6',F=['./','index.html','manifest.json','icon-192.png','icon-512.png','apple-touch-icon.png','Kerstbingo-kaarten.pdf','Kerstbingo-kaarten-2.pdf','Muziekbingo-kaarten-3.pdf','Muziekbingo-kaarten-4.pdf','Muziekbingo-kaarten-5.pdf'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith(P)&&x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
 // Alleen eigen bestanden en lettertypen; Spotify gaat altijd rechtstreeks. Adressen met ?code= worden niet bewaard.
