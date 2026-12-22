@@ -23,6 +23,7 @@ h1,h2{font-family:"Berkshire Swash",Georgia,serif;font-weight:400;line-height:1.
 button,input,select{font:inherit}
 button{min-height:44px;border:0;border-radius:10px;padding:0 18px;font-weight:800;cursor:pointer;background:var(--green);color:#fff}
 button.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+button:disabled{opacity:.5;cursor:wait}
 button.red{background:var(--red)}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 input,select{min-height:44px;font-size:16px;border:2px solid var(--line);border-radius:10px;padding:0 12px;background:var(--card);color:var(--ink)}
@@ -38,6 +39,7 @@ nav button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
 main{max-width:1240px;margin:0 auto;padding:20px 16px 60px}
 section[hidden]{display:none}
 .grid2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px}
+@media(max-width:600px){nav{gap:2px}nav button{flex:1 1 auto;padding:4px;font-size:13px;line-height:1.15}}
 @media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
 .now{background:var(--red);color:#fff;border:0;text-align:center;padding:28px 18px}
@@ -46,7 +48,7 @@ section[hidden]{display:none}
 .now .a{font-size:20px;opacity:.95}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .now .row{justify-content:center;margin-top:20px}
-.now button{background:#fff;color:var(--red)}
+.now button:not(.sp){background:#fff;color:var(--red)}
 .spst{font-size:14px;margin:8px 0;padding:10px 12px;border-radius:10px;background:light-dark(#eef6f0,#0f2a1f)}.spst.err{background:light-dark(#fde8eb,#3a1218)}
 .sp{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:#1db954;color:#06210f;font-weight:800;text-decoration:none}
 .stat{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0 4px}
@@ -155,7 +157,7 @@ body.print{background:#fff;color:#11241b}
   <section id="v-kaarten" hidden>
     <div class="panel">
       <b>Namen van de spelers</b>
-      <p class="hint">Speler 1 krijgt kaart 1–3, speler 2 kaart 4–6, enzovoort. <a href="Kerstbingo-kaarten.pdf" target="_blank" rel="noopener">Download de printbare PDF</a> met alle 30 kaarten (één A4 per speler).</p>
+      <p class="hint">Speler 1 krijgt kaart 1–3, speler 2 kaart 4–6, enzovoort. <a href="https://kayvanlith.github.io/kerstbingo/Kerstbingo-kaarten.pdf" target="_blank" rel="noopener">Download de printbare PDF</a> met alle 30 kaarten (één A4 per speler).</p>
       <div class="names" id="names"></div>
     </div>
     <div class="row" style="margin-top:18px"><label for="who"><b>Bekijk kaarten van</b></label><select id="who"></select></div>
@@ -206,7 +208,7 @@ const S=[
 ["Y.M.C.A.", "Village People", "Disco · jaren 70"],
 ["Rivers of Babylon", "Boney M.", "Disco · jaren 70"],
 ["Radar Love", "Golden Earring", "Nederpop · jaren 70"],
-["Pastorale", "Ramses Shaffy & Liesbeth List", "Nederlandstalig · jaren 70"],
+["Pastorale", "Ramses Shaffy & Liesbeth List", "Nederlandstalig · jaren 60"],
 ["Billie Jean", "Michael Jackson", "Pop · jaren 80"],
 ["Like a Prayer", "Madonna", "Pop · jaren 80"],
 ["Take On Me", "a-ha", "Pop · jaren 80"],
@@ -271,11 +273,12 @@ const pname=p=>st.names[p]?.trim()||('Speler '+(p+1));
 function score(ci){
   const set=new Set(st.drawn),c=cards[ci],hit=c.map(x=>x<0||set.has(x));
   const full=LINES.filter(l=>l.every(i=>hit[i]));
-  const best=Math.min(...LINES.map(l=>l.filter(i=>!hit[i]).length));
+  const miss=LINES.map(l=>l.filter(i=>!hit[i]));
+  const best=st.mode==='2'?Math.min(...miss.flatMap((a,i)=>miss.slice(i+1).map(b=>new Set([...a,...b]).size))):Math.min(...miss.map(a=>a.length));
   const nhit=hit.filter(Boolean).length;
   const m=st.mode;
   const win=m==='25'?nhit===25:full.length>=+m;
-  const need=m==='25'?25-nhit:(full.length>=+m?0:(+m-full.length>1?null:best));
+  const need=m==='25'?25-nhit:best;
   return{hit,full,win,need,nhit};
 }
 
@@ -288,7 +291,7 @@ function renderNow(){
   const d=st.drawn,last=d[d.length-1];
   $('now').innerHTML=last===undefined
     ?'<div class="n">Klik op de knop om te beginnen</div><h2>Klaar voor de kerstbingo?</h2><div class="row"><button id="draw">Trek eerste liedje</button></div>'
-    :`<div class="n">Liedje ${d.length} van ${N}</div><h2>${esc(S[last][0])}</h2><div class="a">${esc(S[last][1])}</div><div class="n" style="margin-top:6px">${esc(S[last][2])}</div><div class="row">${SP.ok()?'<button class="sp" id="spplay" style="border:0">▶ Speel op Spotify</button>':'<a class="sp" href="${spUrl(last)}" target="_blank" rel="noopener">▶ Speel op Spotify</a>'}${d.length<N?'<button id="draw">Volgend liedje</button>':''}</div>`;
+    :`<div class="n">Liedje ${d.length} van ${N}</div><h2>${esc(S[last][0])}</h2><div class="a">${esc(S[last][1])}</div><div class="n" style="margin-top:6px">${esc(S[last][2])}</div><div class="row">${SP.ok()?'<button class="sp" id="spplay" style="border:0">▶ Speel op Spotify</button>':`<a class="sp" href="${spUrl(last)}" target="_blank" rel="noopener">▶ Zoek op Spotify</a>`}${d.length<N?'<button id="draw">Volgend liedje</button>':''}</div>`;
   const wins=cards.map((_,i)=>i).filter(i=>score(i).win);
   $('stat').innerHTML=`<div><b>${d.length}</b><span>gespeeld</span></div><div><b>${N-d.length}</b><span>nog over</span></div><div><b style="color:var(--red)">${wins.length}</b><span>kaarten met bingo</span></div>`;
   $('leaders').innerHTML=cards.map((_,i)=>{const r=score(i);return`<button class="chip${r.win?' w':r.need===1?' c1':''}" data-c="${i}" title="${esc(pname(owner(i)))}">${i+1}</button>`}).join('');
@@ -304,7 +307,7 @@ function renderCheck(ci){
   const r=score(ci),lbl={'1':'1 lijn','2':'2 lijnen','25':'volle kaart'}[st.mode];
   const v=r.win
     ?`<div class="verdict yes">BINGO! Kaart ${ci+1} van ${esc(pname(owner(ci)))} is goed.<small>${st.mode==='25'?'Alle 25 vakjes zijn gespeeld.':r.full.length+' volle lijn(en) — spelvorm: '+lbl+'. Goud omrande vakjes vormen de lijn.'}</small></div>`
-    :`<div class="verdict no">Nee, nog geen bingo op kaart ${ci+1} (${esc(pname(owner(ci)))}).<small>Spelvorm: ${lbl}. ${r.need==null?'Er moeten nog meerdere lijnen vol.':'Nog minimaal '+r.need+' liedje'+(r.need===1?'':'s')+' nodig.'} ${r.nhit-1} van 24 liedjes gespeeld.</small></div>`;
+    :`<div class="verdict no">Nee, nog geen bingo op kaart ${ci+1} (${esc(pname(owner(ci)))}).<small>Spelvorm: ${lbl}. Nog minimaal ${r.need} liedje${r.need===1?'':'s'} nodig. ${r.nhit-1} van 24 liedjes gespeeld.</small></div>`;
   $('result').innerHTML=v+`<div style="max-width:640px">${cardHTML(ci,true)}</div>`;
   $('cardno').value=ci+1;
 }
@@ -337,7 +340,7 @@ document.addEventListener('click',e=>{
 $('checkbtn').onclick=()=>{const n=parseInt($('cardno').value,10);if(n>=1&&n<=CARDS){checking=n-1;renderCheck(checking)}else $('result').innerHTML='<div class="verdict no">Vul een kaartnummer van 1 t/m 30 in.</div>'};
 $('cardno').addEventListener('keydown',e=>{if(e.key==='Enter')$('checkbtn').click()});
 $('undo').onclick=()=>{if(st.drawn.length){st.drawn.pop();save();renderAll()}};
-$('reset').onclick=()=>ask('Nieuw spel starten? Alle gespeelde liedjes worden gewist. Namen blijven bewaard.',()=>{st.drawn=[];checking=null;save();renderAll()});
+$('reset').onclick=()=>ask('Nieuw spel starten? Alle gespeelde liedjes worden gewist. Namen blijven bewaard.',()=>{st.drawn=[];checking=null;$('cardno').value='';save();renderAll()});
 $('mode').onchange=e=>{st.mode=e.target.value;save();renderAll()};
 $('q').oninput=renderList;
 $('all').addEventListener('change',e=>{const i=+e.target.dataset.s;if(e.target.checked){if(!st.drawn.includes(i))st.drawn.push(i)}else st.drawn=st.drawn.filter(x=>x!==i);save();renderAll()});
@@ -348,71 +351,97 @@ $('who').onchange=renderWho;
 const SP=(()=>{
   const KEY='kb_sp',API='https://api.spotify.com/v1',ACC='https://accounts.spotify.com';
   const SCOPES='user-read-playback-state user-modify-playback-state playlist-modify-private playlist-modify-public';
-  const redirect=location.origin+location.pathname;
+  const redirect=location.origin+location.pathname.replace(/index\.html$/,'');
   const onClaude=/claude\.ai$|claudeusercontent|claude\.site/.test(location.hostname)||location.protocol==='file:';
   let c={};try{c=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
   const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}};
   c.auto??=true;c.uris??={};
-  let msg='',err=false,devices=[];
+  let msg='',err=false,devices=[],busy=false,refreshing=null,turn=0;
+  const unlink=()=>{c={auto:c.auto,uris:c.uris,cid:c.cid,pl:c.pl,dev:c.dev};keep();renderNow()};
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
   const say=(m,e)=>{msg=m;err=!!e;draw()};
   const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
   async function login(){
     const id=(document.getElementById('spcid')?.value||c.cid||'').trim();
-    if(!/^[0-9a-f]{32}$/i.test(id))return say('Plak eerst de Client ID (32 tekens) uit je Spotify-dashboard.',true);
+    if(!/^[0-9a-f]{32}$/i.test(id)){const typed=id;say('Plak eerst de Client ID (32 tekens) uit je Spotify-dashboard.',true);document.getElementById('spcid').value=typed;return}
     c.cid=id;const v=b64(crypto.getRandomValues(new Uint8Array(48)));c.ver=v;keep();
     const ch=b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));
     location.href=ACC+'/authorize?'+new URLSearchParams({client_id:id,response_type:'code',redirect_uri:redirect,code_challenge_method:'S256',code_challenge:ch,scope:SCOPES});
   }
   async function tokenReq(body){
     const r=await fetch(ACC+'/api/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({client_id:c.cid,...body})});
-    const j=await r.json();if(!r.ok)throw new Error(j.error_description||j.error||r.status);
+    const j=await r.json();if(!r.ok){const e=new Error(j.error_description||j.error||r.status);if(j.error==='invalid_grant'){e.status=401}throw e}
     c.at=j.access_token;c.exp=Date.now()+(j.expires_in-60)*1000;if(j.refresh_token)c.rt=j.refresh_token;keep();
   }
-  async function token(){if(!c.at)throw new Error('niet gekoppeld');if(Date.now()>c.exp)await tokenReq({grant_type:'refresh_token',refresh_token:c.rt});return c.at}
-  async function api(path,opt={}){
+  async function token(){if(!c.at)throw new Error('niet gekoppeld');if(Date.now()>c.exp){refreshing??=tokenReq({grant_type:'refresh_token',refresh_token:c.rt}).finally(()=>refreshing=null);await refreshing}return c.at}
+  async function api(path,opt={},tries=0){
     const r=await fetch(path.startsWith('http')?path:API+path,{...opt,headers:{Authorization:'Bearer '+await token(),'Content-Type':'application/json'}});
     if(r.status===204)return null;
+    if(r.status===429&&tries<4){await wait(Math.min(30,+r.headers.get('Retry-After')||3)*1000);return api(path,opt,tries+1)}
     const j=await r.json().catch(()=>null);
     if(!r.ok){const e=new Error(j?.error?.message||('Spotify gaf fout '+r.status));e.status=r.status;e.reason=j?.error?.reason;throw e}
     return j;
   }
   const first=a=>a.split(/ & | ft\. /)[0];
-  async function uri(i){
-    if(c.uris[i])return c.uris[i];
-    const [t,a]=S[i];
-    for(const q of[`track:${t} artist:${first(a)}`,`${t} ${first(a)}`]){
-      const j=await api('/search?'+new URLSearchParams({q,type:'track',limit:'1'}));
-      const u=j?.tracks?.items?.[0]?.uri;if(u){c.uris[i]=u;keep();return u}
+  const norm=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  // kiest de studioversie van de juiste artiest, geen live-, karaoke- of coverversie
+  function best(items,t,a){
+    const nt=norm(t),na=norm(first(a));let top=null,ts=0;
+    for(const x of items){
+      const n=norm(x.name),ar=(x.artists||[]).map(y=>norm(y.name));
+      if(!ar.some(y=>y===na||y.includes(na)||na.includes(y)))continue;
+      if(!n.includes(nt)&&!nt.includes(n))continue;
+      let p=10+(n===nt?3:0);
+      if(/\b(live|karaoke|instrumental|remix|acoustic|demo|sped up|slowed|mix)\b/.test(n.replace(nt,'')))p-=6;
+      if(/\blive\b|karaoke/.test(norm(x.album?.name||'')))p-=4;
+      if(p>ts){ts=p;top=x}
     }
-    throw new Error('“'+t+'” niet gevonden op Spotify');
+    return top;
+  }
+  async function uri(i){
+    const [t,a]=S[i],key=t+'|'+a;
+    if(c.uris[key])return c.uris[key];
+    for(const q of[`track:${t} artist:${first(a)}`,`${t} ${first(a)}`]){
+      const j=await api('/search?'+new URLSearchParams({q,type:'track',limit:'10'}));
+      const u=best((j?.tracks?.items||[]).filter(Boolean),t,a)?.uri;if(u){c.uris[key]=u;keep();return u}
+    }
+    const e=new Error('“'+t+'” niet gevonden op Spotify');e.missing=true;throw e;
   }
   async function loadDevices(){const j=await api('/me/player/devices');devices=j?.devices||[];if(!devices.some(d=>d.id===c.dev))c.dev=(devices.find(d=>d.is_active)||devices[0])?.id;keep();draw()}
+  const problem=(e,what)=>{
+    if(e.status===401){unlink();return say('De koppeling is verlopen. Klik opnieuw op “Koppel Spotify”.',true)}
+    if(e.reason==='PREMIUM_REQUIRED'||/premium/i.test(e.message))return say('Spotify staat dit alleen toe met Spotify Premium. Gebruik anders de Spotify-links in de lijst.',true);
+    say(what+' lukte niet: '+e.message,true);
+  };
+  const NODEV='Geen actief Spotify-apparaat gevonden. Open Spotify, speel kort iets af en klik op “Apparaten vernieuwen”.';
   async function play(i){
+    const me=++turn; // klik je snel door, dan telt alleen het laatste liedje
     try{
       say('Zoeken op Spotify…');
       const u=await uri(i);
-      if(!c.dev)await loadDevices();
-      if(!c.dev)return say('Geen Spotify-apparaat gevonden. Open Spotify op je telefoon, computer of speaker, speel kort iets af en tik op “Apparaten vernieuwen”.',true);
-      await api('/me/player/play?device_id='+encodeURIComponent(c.dev),{method:'PUT',body:JSON.stringify({uris:[u]})});
-      say('▶ Speelt nu: '+S[i][0]+' – '+S[i][1]);
-    }catch(e){
-      if(e.status===404){c.dev=null;keep();return say('Het apparaat is niet meer actief. Open Spotify, speel kort iets af en tik op “Apparaten vernieuwen”.',true)}
-      if(e.reason==='PREMIUM_REQUIRED'||e.status===403)return say('Spotify staat afspelen op afstand alleen toe met Spotify Premium. Gebruik anders de Spotify-link bij het liedje.',true);
-      if(e.status===401){c.at=null;keep();return say('De koppeling is verlopen. Koppel Spotify opnieuw.',true)}
-      say('Afspelen lukte niet: '+e.message,true);
-    }
+      for(let k=0;k<2;k++){
+        if(!c.dev||k)await loadDevices();
+        if(me!==turn)return;
+        if(!c.dev)return say(NODEV,true);
+        try{await api('/me/player/play?device_id='+encodeURIComponent(c.dev),{method:'PUT',body:JSON.stringify({uris:[u]})});break}
+        catch(e){if(e.status!==404)throw e;if(k)return say(NODEV,true)}
+      }
+      if(me===turn)say('▶ Speelt nu: '+S[i][0]+' – '+S[i][1]);
+    }catch(e){if(me===turn)problem(e,'Afspelen')}
   }
   async function playlist(){
+    if(busy)return;busy=true;
     try{
-      const btn=document.getElementById('sppl');if(btn)btn.disabled=true;
-      const us=[];for(let i=0;i<N;i++){say('Liedjes zoeken op Spotify… '+(i+1)+' van '+N);try{us.push(await uri(i))}catch(e){}}
+      const us=[],mis=[];
+      for(let i=0;i<N;i++){say('Liedjes zoeken op Spotify… '+(i+1)+' van '+N);try{us.push(await uri(i))}catch(e){if(!e.missing)throw e;mis.push(S[i][0])}}
+      if(!us.length)throw new Error('geen liedjes gevonden');
       say('Afspeellijst aanmaken…');
-      const body=JSON.stringify({name:'Kerstbingo van Lith 2026',description:'75 liedjes uit de Kerstbingo-app',public:false});
-      let pl;try{pl=await api('/me/playlists',{method:'POST',body})}catch(e){const me=await api('/me');pl=await api('/users/'+encodeURIComponent(me.id)+'/playlists',{method:'POST',body})}
-      for(let k=0;k<us.length;k+=100){const b=JSON.stringify({uris:us.slice(k,k+100)});try{await api('/playlists/'+pl.id+'/items',{method:'POST',body:b})}catch(e){await api('/playlists/'+pl.id+'/tracks',{method:'POST',body:b})}}
+      const pl=await api('/me/playlists',{method:'POST',body:JSON.stringify({name:'Kerstbingo van Lith 2026',description:'Liedjes uit de Kerstbingo-app',public:false})});
+      const b=JSON.stringify({uris:us});
+      try{await api('/playlists/'+pl.id+'/items',{method:'POST',body:b})}catch(e){if(![403,404,405].includes(e.status))throw e;await api('/playlists/'+pl.id+'/tracks',{method:'POST',body:b})}
       c.pl=pl.external_urls?.spotify||('https://open.spotify.com/playlist/'+pl.id);keep();
-      say('Afspeellijst gemaakt met '+us.length+' van '+N+' liedjes.'+(us.length<N?' De rest is niet gevonden op Spotify.':''));
-    }catch(e){say('Afspeellijst maken lukte niet: '+e.message,true)}
+      busy=false;say('Afspeellijst gemaakt met '+us.length+' van '+N+' liedjes.'+(mis.length?' Niet gevonden: '+mis.join(', ')+'.':''));
+    }catch(e){busy=false;problem(e,'Afspeellijst maken')}
   }
   function draw(){
     const el=document.getElementById('spbody');if(!el)return;
@@ -431,7 +460,7 @@ const SP=(()=>{
       <label class="row" style="gap:8px;cursor:pointer;min-height:44px"><input type="checkbox" id="spauto" ${c.auto?'checked':''} style="width:20px;height:20px;min-height:auto;accent-color:var(--red)"> Automatisch afspelen als ik een liedje trek</label>
       <div class="row"><select id="spdev" aria-label="Apparaat" style="flex:1;min-width:180px">${devices.length?devices.map(d=>`<option value="${esc(d.id)}" ${d.id===c.dev?'selected':''}>${esc(d.name)} (${esc(d.type)})</option>`).join(''):'<option value="">Geen apparaat gevonden</option>'}</select><button class="alt" id="spdevs">Apparaten vernieuwen</button></div>
       <p class="hint">Open Spotify eerst op het apparaat waar de muziek uit moet komen (telefoon, laptop of speaker).</p>
-      <div class="row" style="margin-top:6px"><button class="alt" id="sppl">Maak afspeellijst met alle ${N} liedjes</button>${c.pl?`<a class="sp" href="${esc(c.pl)}" target="_blank" rel="noopener">Open afspeellijst</a>`:''}<button class="alt" id="spout">Ontkoppel</button></div>`;
+      <div class="row" style="margin-top:6px"><button class="alt" id="sppl"${busy?' disabled':''}>Maak afspeellijst met alle ${N} liedjes</button>${c.pl?`<a class="sp" href="${esc(c.pl)}" target="_blank" rel="noopener">Open afspeellijst</a>`:''}<button class="alt" id="spout">Ontkoppel</button></div>`;
     }
   }
   async function init(){
@@ -442,13 +471,13 @@ const SP=(()=>{
       try{say('Koppelen…');await tokenReq({grant_type:'authorization_code',code:q.get('code'),redirect_uri:redirect,code_verifier:c.ver});delete c.ver;keep();say('Gekoppeld met Spotify.');renderNow()}
       catch(e){say('Koppelen lukte niet: '+e.message+'. Controleer of de Redirect URI precies klopt.',true)}
     }else if(q.get('error')){history.replaceState(null,'',redirect);say('Koppelen geannuleerd ('+q.get('error')+').',true)}
-    if(c.at)loadDevices().catch(e=>say('Apparaten ophalen lukte niet: '+e.message,true));
+    if(c.at)loadDevices().catch(e=>problem(e,'Apparaten ophalen'));
   }
   document.addEventListener('click',e=>{const id=e.target.closest('button')?.id;
     if(id==='splogin')login();
-    else if(id==='spdevs')loadDevices().then(()=>say(devices.length?devices.length+' apparaat/apparaten gevonden.':'Geen apparaat gevonden. Open Spotify en speel kort iets af.',!devices.length)).catch(e=>say(e.message,true));
-    else if(id==='sppl')playlist();
-    else if(id==='spout'){c={auto:c.auto,uris:c.uris,cid:c.cid};keep();msg='';draw();renderNow()}
+    else if(id==='spdevs')loadDevices().then(()=>say(devices.length?devices.length+(devices.length===1?' apparaat':' apparaten')+' gevonden.':'Geen apparaat gevonden. Open Spotify en speel kort iets af.',!devices.length)).catch(e=>problem(e,'Apparaten ophalen'));
+    else if(id==='sppl'){if(c.pl)ask('Je hebt al een afspeellijst gemaakt. Nog een nieuwe maken?',playlist);else playlist()}
+    else if(id==='spout'){unlink();msg='';draw()}
   });
   document.addEventListener('change',e=>{if(e.target.id==='spauto'){c.auto=e.target.checked;keep()}if(e.target.id==='spdev'){c.dev=e.target.value;keep()}});
   return{init,play,ok:()=>!onClaude&&!!c.at,auto:()=>c.auto};
