@@ -17,7 +17,7 @@ Wissel bovenaan de app van bingo. Elke bingo onthoudt zijn eigen stand.
 ## Vooraf
 1. Print de PDF van elke bingo op A4: één vel per speler, met 3 kaarten.
 2. Kies één apparaat voor de spelleider. Het spel en de Spotify-koppeling worden alleen dáár bewaard.
-3. Vul bij **Kaarten & spelers** de namen in. Ze gelden voor alle bingo's. Speler 1 heeft bij bingo 1 kaart 1–3, bij bingo 2 kaart 31–33, enzovoort.
+3. Kaarten willekeurig uitdelen mag: laat de namen dan leeg, de controle werkt op kaartnummer. Wil je op volgorde spelen, vul dan bij **Kaarten & spelers** de namen in. Ze gelden voor alle bingo's. Speler 1 heeft bij bingo 1 kaart 1–3, bij bingo 2 kaart 31–33, enzovoort.
 4. Koppel Spotify (Premium nodig) in het blok **Spotify-koppeling** op het tabblad Spelen. De stappen staan in de app.
 5. Zet in de Spotify-app **Autoplay** uit, anders speelt Spotify na een bingoliedje zelf iets anders.
 

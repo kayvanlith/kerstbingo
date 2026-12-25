@@ -161,11 +161,11 @@ body.print{background:#fff;color:#11241b}
 
   <section id="v-kaarten" hidden>
     <div class="panel">
-      <b>Namen van de spelers</b>
-      <p class="hint">De namen gelden voor alle bingo's. <a id="pdf" href="https://kayvanlith.github.io/kerstbingo/Kerstbingo-kaarten.pdf" target="_blank" rel="noopener">Download de printbare PDF van bingo <span id="pdfn">1</span></a> met 30 kaarten (één A4 per speler).</p>
+      <b>Namen van de spelers (niet verplicht)</b>
+      <p class="hint">Deel je de kaarten willekeurig uit? Laat de namen dan leeg; de controle werkt op kaartnummer. De namen gelden voor alle bingo's. <a id="pdf" href="https://kayvanlith.github.io/kerstbingo/Kerstbingo-kaarten.pdf" target="_blank" rel="noopener">Download de printbare PDF van bingo <span id="pdfn">1</span></a> met 30 kaarten (één A4 per speler).</p>
       <div class="names" id="names"></div>
     </div>
-    <div class="row" style="margin-top:18px"><label for="who"><b>Bekijk kaarten van</b></label><select id="who"></select></div>
+    <div class="row" style="margin-top:18px"><label for="who"><b>Bekijk</b></label><select id="who"></select></div>
     <div class="cards3" id="pcards"></div>
   </section>
 
@@ -590,6 +590,8 @@ const G=()=>st.games[st.game];
 const load=d=>{if(!d)return;if(d.v===3)st={...st,...d,games:st.games.map((g,i)=>d.games?.[i]||g)};else if(d.v===2){st.games[0]={drawn:d.drawn||[],mode:d.mode||'1'};st.names=d.names||[];st.view=d.view||'spel'}};
 const save=()=>{try{localStorage.setItem('kerstbingo2',JSON.stringify(st))}catch(e){}};
 const owner=c=>Math.floor(c/PER);
+// zonder ingevulde namen toont de app geen spelers: de kaarten kunnen dan willekeurig zijn uitgedeeld
+const named=()=>st.names.some(n=>n?.trim());
 const pname=p=>st.names[p]?.trim()||('Speler '+(p+1));
 
 function score(ci){
@@ -606,7 +608,7 @@ function score(ci){
 
 function cardHTML(ci,showHits){
   const r=score(ci),winCells=new Set(r.full.flat());
-  return `<div class="bcard"><div class="hd"><b>${SETS[st.game].name}</b><span>${esc(pname(owner(ci)))} · kaart ${ci+1+OFF}</span></div><div class="g">${cards[ci].map((x,i)=>x<0?`<div class="c free">VRIJ<small>${st.game<2?'kerstster':'gratis vakje'}</small></div>`:`<div class="c${showHits&&r.hit[i]?' hit':''}${showHits&&winCells.has(i)?' win':''}">${esc(S[x][0])}<small>${esc(S[x][1])}</small></div>`).join('')}</div></div>`;
+  return `<div class="bcard"><div class="hd"><b>${SETS[st.game].name}</b><span>${named()?esc(pname(owner(ci)))+' · kaart':'Kaart'} ${ci+1+OFF}</span></div><div class="g">${cards[ci].map((x,i)=>x<0?`<div class="c free">VRIJ<small>${st.game<2?'kerstster':'gratis vakje'}</small></div>`:`<div class="c${showHits&&r.hit[i]?' hit':''}${showHits&&winCells.has(i)?' win':''}">${esc(S[x][0])}<small>${esc(S[x][1])}</small></div>`).join('')}</div></div>`;
 }
 
 function renderNow(){
@@ -616,7 +618,7 @@ function renderNow(){
     :`<div class="n">Liedje ${d.length} van ${N}</div><h2>${esc(S[last][0])}</h2><div class="a">${esc(S[last][1])}</div><div class="n" style="margin-top:6px">${esc(S[last][2])}</div><div class="row">${SP.ok()?'<button class="sp" id="spplay" style="border:0">▶ Speel op Spotify</button>':`<a class="sp" href="${spUrl(last)}" target="_blank" rel="noopener">▶ Zoek op Spotify</a>`}${d.length<N?'<button id="draw">Volgend liedje</button>':''}</div>`;
   const wins=cards.map((_,i)=>i).filter(i=>score(i).win);
   $('stat').innerHTML=`<div><b>${d.length}</b><span>gespeeld</span></div><div><b>${N-d.length}</b><span>nog over</span></div><div><b style="color:var(--red)">${wins.length}</b><span>kaarten met bingo</span></div>`;
-  $('leaders').innerHTML=cards.map((_,i)=>{const r=score(i);return`<button class="chip${r.win?' w':r.need===1?' c1':''}" data-c="${i}" title="${esc(pname(owner(i)))}">${i+1+OFF}</button>`}).join('');
+  $('leaders').innerHTML=cards.map((_,i)=>{const r=score(i);return`<button class="chip${r.win?' w':r.need===1?' c1':''}" data-c="${i}" title="${named()?esc(pname(owner(i))):'Kaart '+(i+1+OFF)}">${i+1+OFF}</button>`}).join('');
   $('played').innerHTML=d.slice().reverse().map((x,k)=>`<li><span class="num">${d.length-k}</span><span style="flex:1"><span class="t">${esc(S[x][0])}</span> <span class="ar">${esc(S[x][1])}</span></span><a href="${spUrl(x)}" target="_blank" rel="noopener">Spotify</a></li>`).join('')||'<li class="muted">Nog niets gespeeld.</li>';
 }
 function renderList(){
@@ -628,8 +630,8 @@ function renderCheck(ci){
   if(ci==null){$('result').innerHTML='';return}
   const r=score(ci),lbl={'1':'1 lijn','2':'2 lijnen','25':'volle kaart'}[G().mode];
   const v=r.win
-    ?`<div class="verdict yes">BINGO! Kaart ${ci+1+OFF} van ${esc(pname(owner(ci)))} is goed.<small>${G().mode==='25'?'Alle 25 vakjes zijn gespeeld.':r.full.length+' volle lijn(en) — spelvorm: '+lbl+'. Goud omrande vakjes vormen de lijn.'}</small></div>`
-    :`<div class="verdict no">Nee, nog geen bingo op kaart ${ci+1+OFF} (${esc(pname(owner(ci)))}).<small>Spelvorm: ${lbl}. Nog minimaal ${r.need} liedje${r.need===1?'':'s'} nodig. ${r.nhit-1} van 24 liedjes gespeeld.</small></div>`;
+    ?`<div class="verdict yes">BINGO! Kaart ${ci+1+OFF}${named()?' van '+esc(pname(owner(ci))):''} is goed.<small>${G().mode==='25'?'Alle 25 vakjes zijn gespeeld.':r.full.length+' volle lijn(en) — spelvorm: '+lbl+'. Goud omrande vakjes vormen de lijn.'}</small></div>`
+    :`<div class="verdict no">Nee, nog geen bingo op kaart ${ci+1+OFF}${named()?' ('+esc(pname(owner(ci)))+')':''}.<small>Spelvorm: ${lbl}. Nog minimaal ${r.need} liedje${r.need===1?'':'s'} nodig. ${r.nhit-1} van 24 liedjes gespeeld.</small></div>`;
   $('result').innerHTML=v+`<div style="max-width:640px">${cardHTML(ci,true)}</div>`;
   $('cardno').value=ci+1+OFF;
 }
@@ -639,7 +641,7 @@ function renderPlayers(){
 }
 function renderWho(){
   const w=$('who'),cur=w.value||'0';
-  w.innerHTML=[...Array(PLAYERS).keys()].map(p=>`<option value="${p}">${esc(pname(p))}</option>`).join('');w.value=cur;
+  w.innerHTML=[...Array(PLAYERS).keys()].map(p=>`<option value="${p}">${named()?esc(pname(p)):`kaart ${p*3+1+OFF}–${p*3+3+OFF}`}</option>`).join('');w.value=cur;
   $('pcards').innerHTML=[0,1,2].map(k=>cardHTML(+w.value*3+k,true)).join('');
 }
 function renderAll(){renderNow();renderList();renderCheck(checking);if(st.view==='kaarten')renderWho()}
@@ -821,8 +823,9 @@ function start(d){
   const pr=location.hash.match(/^#print([1-5]?)$/);
   useGame(pr?(pr[1]||1)-1:st.game);
   if(pr){
+    st.names=[];
     document.body.classList.add('print');
-    $('printout').innerHTML=[...Array(PLAYERS).keys()].map(p=>`<div class="pg"><div class="who">${esc(pname(p))}<span>${SETS[st.game].name} · kaart ${p*3+1+OFF}, ${p*3+2+OFF} en ${p*3+3+OFF}</span></div>${[0,1,2].map(k=>cardHTML(p*3+k,false)).join('')}</div>`).join('');
+    $('printout').innerHTML=[...Array(PLAYERS).keys()].map(p=>`<div class="pg"><div class="who">Bingo ${st.game+1}<span>${SETS[st.game].name} · kaart ${p*3+1+OFF}, ${p*3+2+OFF} en ${p*3+3+OFF}</span></div>${[0,1,2].map(k=>cardHTML(p*3+k,false)).join('')}</div>`).join('');
     return;
   }
   renderPlayers();renderAll();show(st.view||'spel');SP.init();
